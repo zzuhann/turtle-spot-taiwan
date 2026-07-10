@@ -1,11 +1,14 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-ink: #161616;
-  --color-mist: #e5eef0;
+  --color-black-700: #161616;
+  --color-black-600: #363841;
+  --color-black-500: #50535e;
+  --color-black-100: #e5eef0;
   --color-ocean-light: #aaf5fa;
-  --color-ocean: #09c5ce;
-  --color-slate: #555865;
+  --color-ocean: #00cad7;
+  --color-white: #f5fdff;
+  --color-fff: #ffffff;
   --font-sans: 'Satoshi', 'Noto Sans TC', 'PingFang TC', sans-serif;
   --breakpoint-tablet: 48rem;
   --breakpoint-desktop: 64rem;
@@ -58,7 +61,7 @@
   }
 
   .dive-pin-wrap {
-    --pin-color: #f5fdff;
+    --pin-color: var(--color-white);
     position: relative;
     width: 311px;
     height: 282px;
@@ -106,7 +109,7 @@
     top: 0;
     left: 55px;
     width: 200px;
-    color: var(--color-ink);
+    color: var(--color-black-700);
   }
 
   .dive-pin > div {

@@ -50,7 +50,7 @@ function Header() {
         <img src="/icons/logo.svg" alt="" width="22" height="22" />
         Turtle Spot Taiwan
       </a>
-      <div className="flex h-full items-center rounded-bl-xl bg-ink text-white">
+      <div className="flex h-full items-center rounded-bl-xl bg-black-700 text-white">
         <button
           className="min-h-11 min-w-12 px-3 text-base font-bold uppercase tracking-[1.6px] desktop:min-w-[76px] desktop:px-[26px]"
           type="button"
@@ -58,7 +58,7 @@ function Header() {
         >
           En
         </button>
-        <span className="h-full w-px bg-[#363841]" />
+        <span className="h-full w-px bg-black-600" />
         <button
           className="grid min-h-11 min-w-12 place-items-center px-3 desktop:min-w-[76px] desktop:px-[26px]"
           type="button"
@@ -66,7 +66,7 @@ function Header() {
         >
           <img src="/icons/sound.svg" alt="" width="24" height="24" />
         </button>
-        <span className="h-full w-px bg-[#363841]" />
+        <span className="h-full w-px bg-black-600" />
         <button
           className="flex min-h-11 min-w-12 items-center justify-center gap-2 px-3 desktop:min-w-[118px] desktop:px-[26px]"
           type="button"
@@ -88,7 +88,7 @@ function Information() {
       id="information"
       className="relative overflow-hidden bg-ocean-light pb-0 pt-[120px] desktop:pt-36"
     >
-      <h1 className="section-word top-24 text-white tablet:top-36 desktop:top-44">
+      <h1 className="section-word top-[192px] text-white tablet:top-[208px] desktop:top-[160px]">
         Information Information
       </h1>
       <div className="relative mx-auto mb-10 size-60 overflow-hidden rounded-full border-6 border-white tablet:mb-20 tablet:size-80 desktop:size-[400px]">
@@ -101,8 +101,8 @@ function Information() {
         />
       </div>
 
-      <div className="relative rounded-t-[20px] desktop:rounded-t-[0] mx-auto w-full bg-white tablet:max-w-[688px] desktop:max-w-[922px]">
-        <h2 className="flex w-full rounded-t-[20px] bg-mist px-6 pt-4 pb-3 text-lg font-bold tracking-[0.36px] desktop:absolute desktop:bottom-full desktop:left-0 desktop:inline-flex desktop:w-auto desktop:text-[1.375rem] desktop:tracking-[0.44px]">
+      <div className="relative rounded-t-[20px] desktop:rounded-t-[0] mx-auto w-full bg-fff tablet:max-w-[688px] desktop:max-w-[922px]">
+        <h2 className="flex w-full rounded-t-[20px] bg-black-100 px-6 pt-4 pb-3 text-lg font-bold tracking-[0.36px] desktop:absolute desktop:bottom-full desktop:left-0 desktop:inline-flex desktop:w-auto desktop:text-[1.375rem] desktop:tracking-[0.44px]">
           淡定哥&nbsp;#TW01H0064
         </h2>
         <div className="flex flex-col gap-y-6 px-6 pb-10 pt-6 tablet:grid tablet:grid-cols-2 tablet:gap-x-10 tablet:px-10">
@@ -152,7 +152,7 @@ function Carousel() {
     <section
       id="turtle-carousel"
       aria-label="海龜照片輪播"
-      className="relative overflow-hidden rounded-b-3xl bg-mist py-20 desktop:h-[780px] desktop:py-0"
+      className="relative overflow-hidden rounded-b-3xl bg-black-100 py-20 desktop:h-[780px] desktop:py-0"
     >
       <div className="absolute left-[-545px] top-[120px] hidden h-[510px] w-[680px] opacity-50 desktop:block">
         <TurtlePicture
@@ -200,11 +200,11 @@ function Carousel() {
               className="flex items-center gap-1.5"
               aria-label="第 2 張，共 6 張"
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-white desktop:size-2.5" />
-              <span className="h-1.5 w-3 rounded-full bg-ink desktop:h-2.5 desktop:w-6" />
+              <span className="h-1.5 w-1.5 rounded-full bg-fff desktop:size-2.5 desktop:bg-white" />
+              <span className="h-1.5 w-3 rounded-full bg-black-700 desktop:h-2.5 desktop:w-6" />
               {Array.from({ length: 4 }, (_, index) => (
                 <span
-                  className="h-1.5 w-1.5 rounded-full bg-white desktop:size-2.5"
+                  className="h-1.5 w-1.5 rounded-full bg-fff desktop:size-2.5 desktop:bg-white"
                   key={index}
                 />
               ))}
@@ -257,9 +257,9 @@ function FavoriteDiveSite() {
   return (
     <section
       id="favorite-dive-site"
-      className="relative h-[764px] overflow-hidden rounded-b-3xl bg-ink desktop:h-[880px] desktop:rounded-b-[40px]"
+      className="relative h-[764px] overflow-hidden rounded-b-3xl bg-black-700 desktop:h-[880px] desktop:rounded-b-[40px]"
     >
-      <h2 className="section-word top-[322px] text-slate">
+      <h2 className="section-word top-[322px] text-black-500">
         Favorite Dive Site Favorite Dive Site
       </h2>
       <div className="relative mx-auto h-full w-[375px] tablet:w-[768px] desktop:w-full desktop:max-w-[1440px]">
@@ -283,7 +283,7 @@ function WitnessStory() {
       <h2 className="section-word top-1/2 text-white">
         Witness Story Witness Story
       </h2>
-      <article className="relative z-[1] mx-auto flex h-[496px] w-[311px] flex-col rounded-t-[40px] bg-ink pt-10 text-center text-white tablet:h-[680px] tablet:w-[512px] desktop:w-[560px]">
+      <article className="relative z-[1] mx-auto flex h-[496px] w-[311px] flex-col rounded-t-[40px] bg-black-700 pt-10 text-center text-white tablet:h-[680px] tablet:w-[512px] desktop:w-[560px]">
         <button
           className="carousel-button absolute right-full top-1/2 z-10 mr-4 desktop:mr-10 hidden -translate-y-1/2 tablet:grid"
           type="button"
@@ -302,10 +302,10 @@ function WitnessStory() {
           <div className="mb-5 flex gap-1.5 tablet:mb-4" aria-hidden="true">
             <span className="h-1 flex-1 rounded bg-ocean-light" />
             {Array.from({ length: 5 }, (_, index) => (
-              <span className="h-1 flex-1 rounded bg-slate" key={index} />
+              <span className="h-1 flex-1 rounded bg-black-600" key={index} />
             ))}
           </div>
-          <p className="flex items-center gap-2 text-left text-base font-medium text-white/40">
+          <p className="flex items-center gap-3 text-left text-base font-medium text-white/60">
             <img src="/icons/story.svg" alt="" width="40" height="40" />
             目擊動態
           </p>
@@ -315,16 +315,16 @@ function WitnessStory() {
             2018/05/14
           </time>
           <h3 className="mx-auto mt-6 flex flex-col items-center gap-[11px] text-lg font-medium tablet:mt-10 tablet:text-[1.75rem] tablet:font-bold">
-            <span className="bg-white px-3 py-1 text-ink tablet:px-5 tablet:py-2">
+            <span className="bg-white px-3 py-1 text-black-700 tablet:px-5 tablet:py-2">
               最新目擊!!!
             </span>
-            <span className="bg-white px-3 py-1 text-ink tablet:px-5 tablet:py-2">
+            <span className="bg-white px-3 py-1 text-black-700 tablet:px-5 tablet:py-2">
               花瓶岩到美人洞
             </span>
           </h3>
         </div>
         <a
-          className="absolute bottom-10 tablet:bottom-[80.5px] left-1/2 -translate-x-1/2 inline-flex px-4 py-2 tablet:px-6 tablet:py-3 items-center rounded-full bg-ocean-light text-sm font-bold text-ink tablet:mt-[185px] tablet:text-lg"
+          className="absolute bottom-10 tablet:bottom-[80.5px] left-1/2 -translate-x-1/2 inline-flex px-4 py-2 tablet:px-6 tablet:py-3 items-center rounded-full bg-ocean-light text-sm font-bold text-black-700 tablet:mt-[185px] tablet:text-lg"
           href="#witness-story"
         >
           VIEW POST
@@ -341,7 +341,7 @@ function Footer() {
         <p className="text-[2rem] font-black leading-[1.4] tracking-[0.64px] desktop:col-span-3 desktop:text-[2.5rem] desktop:tracking-[0.8px]">
           Turtle Spot Taiwan
         </p>
-        <small className="mt-2 block text-base font-bold leading-[1.6] tracking-[0.32px] text-[#363841] desktop:mt-0 desktop:self-end">
+        <small className="mt-2 block text-base font-bold leading-[1.6] tracking-[0.32px] text-black-600 desktop:mt-0 desktop:self-end">
           © 2021 Turtle Spot Taiwan
         </small>
       </div>
@@ -371,7 +371,7 @@ function Footer() {
 
 function App() {
   return (
-    <div className="relative min-w-80 overflow-x-hidden bg-ocean-light text-ink">
+    <div className="relative min-w-80 overflow-x-hidden bg-ocean-light text-black-700">
       <Header />
       <main>
         <Information />
