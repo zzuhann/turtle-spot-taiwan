@@ -1,14 +1,12 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-background: #f5f2e9;
-  --color-foreground: #171717;
-  --color-surface: #ffffff;
-  --color-accent: #d7ff3f;
-  --color-muted: #767676;
-  --font-sans: Arial, sans-serif;
-  --font-display: Impact, 'Arial Narrow', sans-serif;
-  --text-display: clamp(2.5rem, 8vw, 7.5rem);
+  --color-ink: #161616;
+  --color-mist: #e5eef0;
+  --color-ocean-light: #aaf5fa;
+  --color-ocean: #09c5ce;
+  --color-slate: #555865;
+  --font-sans: 'Satoshi', 'Noto Sans TC', 'PingFang TC', sans-serif;
   --breakpoint-tablet: 48rem;
   --breakpoint-desktop: 64rem;
 }
@@ -17,23 +15,185 @@
   html {
     scroll-behavior: smooth;
   }
-
   body {
     margin: 0;
     min-width: 20rem;
-    background: var(--color-background);
-    color: var(--color-foreground);
+    background: var(--color-ocean-light);
     font-family: var(--font-sans);
   }
-
   button,
   a {
     -webkit-tap-highlight-color: transparent;
+  }
+  button {
+    cursor: pointer;
   }
 
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
     }
+  }
+}
+
+@layer components {
+  .section-word {
+    position: absolute;
+    left: 50%;
+    width: max-content;
+    transform: translateX(-50%);
+    font-size: 5rem;
+    font-weight: 900;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  .carousel-button {
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    flex: 0 0 3rem;
+    border-radius: 999px;
+    background: transparent;
+  }
+
+  .dive-pin-wrap {
+    --pin-color: #f5fdff;
+    position: relative;
+    width: 311px;
+    height: 282px;
+    overflow: hidden;
+  }
+
+  .dive-pin-wrap.pin-accent {
+    --pin-color: var(--color-ocean-light);
+  }
+
+  /* Matches Figma's shape: a rounded square (sharp only on one corner)
+     rotated + skewed into a teardrop, rather than a circle+diamond hack. */
+  .dive-pin-shape-box {
+    position: absolute;
+    left: 10px;
+    top: -38px;
+    width: 289.239px;
+    height: 276.298px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .dive-pin-shape {
+    width: 200px;
+    height: 200px;
+    background: var(--pin-color);
+    border-radius: 50% 50% 0 50%;
+    transform: rotate(43.69deg) skewX(-2.62deg);
+  }
+
+  .dive-shadow {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 80px;
+    height: 24px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: var(--pin-color);
+  }
+
+  .dive-pin {
+    position: absolute;
+    top: 0;
+    left: 55px;
+    width: 200px;
+    color: var(--color-ink);
+  }
+
+  .dive-pin > div {
+    padding-top: 61px;
+    text-align: center;
+  }
+  .dive-pin span {
+    display: block;
+    font-size: 1rem;
+    font-weight: 500;
+  }
+  .dive-pin strong {
+    display: block;
+    margin-top: 0.4rem;
+    font-size: 1.75rem;
+    letter-spacing: 0.56px;
+  }
+}
+
+@media (min-width: 48rem) {
+  .section-word {
+    font-size: 7.5rem;
+  }
+
+  /* Figma spec has the witness-story arrows at a fixed 80px, distinct from
+     the carousel arrows which stay 48/64px — scoped so it doesn't leak. */
+  #witness-story .carousel-button {
+    width: 5rem;
+    height: 5rem;
+    flex-basis: 5rem;
+  }
+
+  #witness-story .carousel-button img {
+    width: 5rem;
+    height: 5rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .section-word {
+    font-size: 12.5rem;
+  }
+
+  .carousel-button {
+    width: 4rem;
+    height: 4rem;
+    flex-basis: 4rem;
+  }
+
+  .carousel-button img {
+    width: 4rem;
+    height: 4rem;
+  }
+
+  .dive-pin-wrap {
+    width: 405px;
+    height: 450px;
+  }
+
+  .dive-pin-shape-box {
+    left: 0;
+    top: 0;
+    width: 404.935px;
+    height: 386.817px;
+  }
+
+  .dive-pin-shape {
+    width: 280px;
+    height: 280px;
+  }
+
+  .dive-pin {
+    left: 62px;
+    width: 280px;
+  }
+
+  .dive-pin > div {
+    padding-top: 147px;
+  }
+
+  .dive-pin strong {
+    font-size: 2.5rem;
+    letter-spacing: normal;
+  }
+
+  .dive-shadow {
+    width: 120px;
+    height: 40px;
   }
 }

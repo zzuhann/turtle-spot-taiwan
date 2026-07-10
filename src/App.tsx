@@ -1,8 +1,386 @@
+const turtleDetails = [
+  ['名字', '淡定哥'],
+  ['品種', '綠蠵龜'],
+  ['體型', '成年龜'],
+  ['背甲花紋', '迷彩'],
+  ['右臉鱗片', '眼下四片'],
+  ['左臉鱗片', '眼下三片'],
+  ['命名者', 'Chun-Ting Jeffery Liu'],
+  ['回報者', '陳坤田'],
+]
+
+function TurtlePicture({
+  name,
+  alt,
+  width,
+  height,
+  className = '',
+}: {
+  name: 'main' | 'left' | 'right'
+  alt: string
+  width: number
+  height: number
+  className?: string
+}) {
+  return (
+    <picture>
+      <source
+        media="(min-width: 768px)"
+        srcSet={`/images/turtle-${name}-desktop.webp`}
+      />
+      <img
+        className={className}
+        src={`/images/turtle-${name}-mobile.webp`}
+        alt={alt}
+        width={width}
+        height={height}
+      />
+    </picture>
+  )
+}
+
+function Header() {
+  return (
+    <header className="fixed inset-x-0 top-0 z-10 flex h-11 items-center justify-between pl-4 desktop:h-16 desktop:pl-6">
+      <a
+        className="flex min-h-11 items-center gap-2 text-base font-black desktop:gap-4 desktop:text-2xl"
+        href="#information"
+        aria-label="Turtle Spot Taiwan 首頁"
+      >
+        <img src="/icons/logo.svg" alt="" width="22" height="22" />
+        Turtle Spot Taiwan
+      </a>
+      <div className="flex h-full items-center rounded-bl-xl bg-ink text-white">
+        <button
+          className="min-h-11 min-w-12 px-3 text-base font-bold uppercase tracking-[1.6px] desktop:min-w-[76px] desktop:px-[26px]"
+          type="button"
+          aria-label="切換語言"
+        >
+          En
+        </button>
+        <span className="h-full w-px bg-[#363841]" />
+        <button
+          className="grid min-h-11 min-w-12 place-items-center px-3 desktop:min-w-[76px] desktop:px-[26px]"
+          type="button"
+          aria-label="切換聲音"
+        >
+          <img src="/icons/sound.svg" alt="" width="24" height="24" />
+        </button>
+        <span className="h-full w-px bg-[#363841]" />
+        <button
+          className="flex min-h-11 min-w-12 items-center justify-center gap-2 px-3 desktop:min-w-[118px] desktop:px-[26px]"
+          type="button"
+          aria-label="開啟選單"
+        >
+          <img src="/icons/menu.svg" alt="" width="24" height="24" />
+          <span className="hidden text-base font-bold uppercase tracking-[1.6px] desktop:inline">
+            Menu
+          </span>
+        </button>
+      </div>
+    </header>
+  )
+}
+
+function Information() {
+  return (
+    <section
+      id="information"
+      className="relative overflow-hidden bg-ocean-light pb-0 pt-[120px] desktop:pt-36"
+    >
+      <h1 className="section-word top-24 text-white tablet:top-36 desktop:top-44">
+        Information Information
+      </h1>
+      <div className="relative mx-auto mb-10 size-60 overflow-hidden rounded-full border-6 border-white tablet:mb-20 tablet:size-80 desktop:size-[400px]">
+        <TurtlePicture
+          name="main"
+          alt="海中悠游的綠蠵龜淡定哥"
+          width={500}
+          height={334}
+          className="h-full w-full -scale-x-100 object-cover"
+        />
+      </div>
+
+      <div className="relative rounded-t-[20px] desktop:rounded-t-[0] mx-auto w-full bg-white tablet:max-w-[688px] desktop:max-w-[922px]">
+        <h2 className="flex w-full rounded-t-[20px] bg-mist px-6 pt-4 pb-3 text-lg font-bold tracking-[0.36px] desktop:absolute desktop:bottom-full desktop:left-0 desktop:inline-flex desktop:w-auto desktop:text-[1.375rem] desktop:tracking-[0.44px]">
+          淡定哥&nbsp;#TW01H0064
+        </h2>
+        <div className="flex flex-col gap-y-6 px-6 pb-10 pt-6 tablet:grid tablet:grid-cols-2 tablet:gap-x-10 tablet:px-10">
+          {turtleDetails.map(([label, value]) => (
+            <p
+              className="border-b border-ocean-light pb-2 text-base leading-7 tablet:text-lg tablet:font-medium"
+              key={label}
+            >
+              {label}：{value}
+            </p>
+          ))}
+          <p className="border-b border-ocean-light pb-2 text-base leading-7 tablet:col-span-2 tablet:text-lg tablet:font-medium">
+            外型特徵：背甲中間受傷，2017/03/24記錄到時已經有受傷了，目前看起來還沒好。
+          </p>
+          <figure className="tablet:border-b tablet:border-ocean-light tablet:pb-4">
+            <figcaption className="mb-2 text-base tablet:font-bold">
+              左臉：
+            </figcaption>
+            <TurtlePicture
+              name="left"
+              alt="淡定哥左臉辨識照"
+              width={500}
+              height={282}
+              className="aspect-[327/240] w-full rounded object-cover tablet:aspect-[500/282]"
+            />
+          </figure>
+          <figure className="tablet:border-b tablet:border-ocean-light tablet:pb-4">
+            <figcaption className="mb-2 text-base tablet:font-bold">
+              右臉：
+            </figcaption>
+            <TurtlePicture
+              name="right"
+              alt="淡定哥右臉辨識照"
+              width={500}
+              height={334}
+              className="aspect-[327/240] w-full rounded object-cover tablet:aspect-[500/282]"
+            />
+          </figure>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Carousel() {
+  return (
+    <section
+      id="turtle-carousel"
+      aria-label="海龜照片輪播"
+      className="relative overflow-hidden rounded-b-3xl bg-mist py-20 desktop:h-[780px] desktop:py-0"
+    >
+      <div className="absolute left-[-545px] top-[120px] hidden h-[510px] w-[680px] opacity-50 desktop:block">
+        <TurtlePicture
+          name="main"
+          alt=""
+          width={500}
+          height={334}
+          className="h-full w-full rounded-2xl object-cover"
+        />
+      </div>
+      <div className="absolute right-[-545px] top-[120px] hidden h-[510px] w-[680px] opacity-50 desktop:block">
+        <TurtlePicture
+          name="main"
+          alt=""
+          width={500}
+          height={334}
+          className="h-full w-full rounded-2xl object-cover"
+        />
+      </div>
+      <div className="flex items-center justify-center gap-6 desktop:gap-20 desktop:pt-[120px]">
+        <button
+          className="carousel-button hidden desktop:grid"
+          type="button"
+          aria-label="上一張照片"
+        >
+          <img src="/icons/arrow-left.svg" alt="" width="48" height="48" />
+        </button>
+        <div className="w-[calc(100%-48px)] max-w-[720px]">
+          <TurtlePicture
+            name="main"
+            alt="綠蠵龜游過珊瑚礁"
+            width={500}
+            height={334}
+            className="aspect-[500/380] w-full rounded-xl object-cover tablet:aspect-[500/334] desktop:h-[540px] desktop:rounded-2xl"
+          />
+          <div className="mt-4 flex w-full items-center justify-center gap-6 desktop:mt-10">
+            <button
+              className="carousel-button desktop:hidden"
+              type="button"
+              aria-label="上一張照片"
+            >
+              <img src="/icons/arrow-left.svg" alt="" width="48" height="48" />
+            </button>
+            <div
+              className="flex items-center gap-1.5"
+              aria-label="第 2 張，共 6 張"
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-white desktop:size-2.5" />
+              <span className="h-1.5 w-3 rounded-full bg-ink desktop:h-2.5 desktop:w-6" />
+              {Array.from({ length: 4 }, (_, index) => (
+                <span
+                  className="h-1.5 w-1.5 rounded-full bg-white desktop:size-2.5"
+                  key={index}
+                />
+              ))}
+            </div>
+            <button
+              className="carousel-button desktop:hidden"
+              type="button"
+              aria-label="下一張照片"
+            >
+              <img src="/icons/arrow-right.svg" alt="" width="48" height="48" />
+            </button>
+          </div>
+        </div>
+        <button
+          className="carousel-button hidden desktop:grid"
+          type="button"
+          aria-label="下一張照片"
+        >
+          <img src="/icons/arrow-right.svg" alt="" width="48" height="48" />
+        </button>
+      </div>
+    </section>
+  )
+}
+
+function DivePin({
+  children,
+  accent = false,
+}: {
+  children: string
+  accent?: boolean
+}) {
+  return (
+    <div className={`dive-pin-wrap ${accent ? 'pin-accent' : 'pin-light'}`}>
+      <div className="dive-pin-shape-box">
+        <div className="dive-pin-shape" />
+      </div>
+      <div className="dive-pin">
+        <div>
+          <span>最愛潛點</span>
+          <strong>{children}</strong>
+        </div>
+      </div>
+      <span className="dive-shadow" aria-hidden="true" />
+    </div>
+  )
+}
+
+function FavoriteDiveSite() {
+  return (
+    <section
+      id="favorite-dive-site"
+      className="relative h-[764px] overflow-hidden rounded-b-3xl bg-ink desktop:h-[880px] desktop:rounded-b-[40px]"
+    >
+      <h2 className="section-word top-[322px] text-slate">
+        Favorite Dive Site Favorite Dive Site
+      </h2>
+      <div className="relative mx-auto h-full w-[375px] tablet:w-[768px] desktop:w-full desktop:max-w-[1440px]">
+        <div className="absolute left-8 top-20 tablet:left-10 desktop:left-[7.014%]">
+          <DivePin accent>花瓶岩</DivePin>
+        </div>
+        <div className="absolute left-8 top-[402px] tablet:left-[417px] desktop:left-[59.167%] desktop:top-[350px]">
+          <DivePin>美人洞</DivePin>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function WitnessStory() {
+  return (
+    <section
+      id="witness-story"
+      className="relative flex h-[536px] tablet:h-[760px] items-end justify-center overflow-hidden bg-ocean-light"
+    >
+      <h2 className="section-word top-1/2 text-white">
+        Witness Story Witness Story
+      </h2>
+      <article className="relative z-[1] mx-auto flex h-[496px] w-[311px] flex-col rounded-t-[40px] bg-ink pt-10 text-center text-white tablet:h-[680px] tablet:w-[512px] desktop:w-[560px]">
+        <button
+          className="carousel-button absolute right-full top-1/2 z-10 mr-4 desktop:mr-10 hidden -translate-y-1/2 tablet:grid"
+          type="button"
+          aria-label="上一則目擊動態"
+        >
+          <img src="/icons/arrow-left.svg" alt="" width="40" height="40" />
+        </button>
+        <button
+          className="carousel-button absolute left-full top-1/2 z-10 ml-4 desktop:ml-10 hidden -translate-y-1/2 tablet:grid"
+          type="button"
+          aria-label="下一則目擊動態"
+        >
+          <img src="/icons/arrow-right.svg" alt="" width="48" height="48" />
+        </button>
+        <div className="px-4 tablet:px-6">
+          <div className="mb-5 flex gap-1.5 tablet:mb-4" aria-hidden="true">
+            <span className="h-1 flex-1 rounded bg-ocean-light" />
+            {Array.from({ length: 5 }, (_, index) => (
+              <span className="h-1 flex-1 rounded bg-slate" key={index} />
+            ))}
+          </div>
+          <p className="flex items-center gap-2 text-left text-base font-medium text-white/40">
+            <img src="/icons/story.svg" alt="" width="40" height="40" />
+            目擊動態
+          </p>
+        </div>
+        <div className="absolute top-[124px] tablet:top-[144px] left-1/2 -translate-x-1/2">
+          <time className="text-xl font-bold tablet:text-[1.75rem]">
+            2018/05/14
+          </time>
+          <h3 className="mx-auto mt-6 flex flex-col items-center gap-[11px] text-lg font-medium tablet:mt-10 tablet:text-[1.75rem] tablet:font-bold">
+            <span className="bg-white px-3 py-1 text-ink tablet:px-5 tablet:py-2">
+              最新目擊!!!
+            </span>
+            <span className="bg-white px-3 py-1 text-ink tablet:px-5 tablet:py-2">
+              花瓶岩到美人洞
+            </span>
+          </h3>
+        </div>
+        <a
+          className="absolute bottom-10 tablet:bottom-[80.5px] left-1/2 -translate-x-1/2 inline-flex px-4 py-2 tablet:px-6 tablet:py-3 items-center rounded-full bg-ocean-light text-sm font-bold text-ink tablet:mt-[185px] tablet:text-lg"
+          href="#witness-story"
+        >
+          VIEW POST
+        </a>
+      </article>
+    </section>
+  )
+}
+
+function Footer() {
+  return (
+    <footer className="grid content-start gap-x-10 gap-y-10 desktop:gap-y-0 bg-ocean px-6 py-20 tablet:px-12 desktop:grid-cols-[1fr_auto_auto] desktop:px-20 desktop:pb-[137px]">
+      <div className="desktop:contents">
+        <p className="text-[2rem] font-black leading-[1.4] tracking-[0.64px] desktop:col-span-3 desktop:text-[2.5rem] desktop:tracking-[0.8px]">
+          Turtle Spot Taiwan
+        </p>
+        <small className="mt-2 block text-base font-bold leading-[1.6] tracking-[0.32px] text-[#363841] desktop:mt-0 desktop:self-end">
+          © 2021 Turtle Spot Taiwan
+        </small>
+      </div>
+      <address className="flex flex-col gap-y-1 desktop:gap-y-2 text-[1.375rem] font-bold not-italic leading-[1.6] tracking-[0.44px] desktop:text-lg desktop:tracking-[0.36px]">
+        <small className="hidden desktop:block desktop:text-base desktop:tracking-[0.32px]">
+          contact us：
+        </small>
+        <a href="mailto:tstservice@gmail.com">tstservice@gmail.com</a>
+        <a href="https://www.facebook.com/turtletw/">Facebook</a>
+        <a href="https://www.instagram.com/turtletw/">Instagram</a>
+      </address>
+      <div className="hidden desktop:block">
+        <small className="text-base font-bold tracking-[0.32px]">
+          sponsor：
+        </small>
+        <img
+          className="mt-2"
+          src="/icons/sponsor-logo.svg"
+          alt="Keep Walking Fund"
+          width="120"
+          height="105"
+        />
+      </div>
+    </footer>
+  )
+}
+
 function App() {
   return (
-    <main className="grid min-h-svh place-items-center bg-background text-foreground">
-      <h1 className="font-display text-display">Turtle Spot Taiwan</h1>
-    </main>
+    <div className="relative min-w-80 overflow-x-hidden bg-ocean-light text-ink">
+      <Header />
+      <main>
+        <Information />
+        <Carousel />
+        <FavoriteDiveSite />
+        <WitnessStory />
+      </main>
+      <Footer />
+    </div>
   )
 }
 
