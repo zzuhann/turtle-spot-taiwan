@@ -1,4 +1,8 @@
 import '@testing-library/jest-dom/vitest'
+import { cleanup } from '@testing-library/react'
+import { afterEach } from 'vitest'
+
+afterEach(cleanup)
 
 const mediaQueries = new Map<string, MediaQueryList>()
 
@@ -33,4 +37,5 @@ export function setMediaQueryMatches(query: string, matches: boolean) {
   const event = new Event('change')
   Object.assign(event, { matches, media: query })
   mediaQuery.dispatchEvent(event)
+  mediaQuery.onchange?.call(mediaQuery, event as MediaQueryListEvent)
 }

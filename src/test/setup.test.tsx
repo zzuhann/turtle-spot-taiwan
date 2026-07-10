@@ -1,6 +1,6 @@
 import { render } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { expect, it } from 'vitest'
+import { expect, it, vi } from 'vitest'
 import { setMediaQueryMatches } from './setup'
 import { swipeHorizontally } from './pointer'
 
@@ -12,6 +12,18 @@ it('controls reduced-motion matches', () => {
 
   setMediaQueryMatches(reducedMotion, false)
   expect(window.matchMedia(reducedMotion).matches).toBe(false)
+})
+
+it('notifies the matchMedia onchange handler', () => {
+  const mediaQuery = window.matchMedia(reducedMotion)
+  const onChange = vi.fn()
+  mediaQuery.onchange = onChange
+
+  setMediaQueryMatches(reducedMotion, true)
+
+  expect(onChange).toHaveBeenCalledWith(
+    expect.objectContaining({ matches: true, media: reducedMotion }),
+  )
 })
 
 it('dispatches a horizontal pointer gesture', async () => {

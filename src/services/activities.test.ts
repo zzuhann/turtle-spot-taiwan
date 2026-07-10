@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { fetchActivities } from './activities'
 
 const activity = {
@@ -21,7 +21,13 @@ function mockResponse(body: unknown) {
 }
 
 describe('fetchActivities', () => {
-  afterEach(() => vi.unstubAllGlobals())
+  beforeEach(() =>
+    vi.stubEnv('VITE_GRAPHQL_ENDPOINT', 'https://example.test/graphql'),
+  )
+  afterEach(() => {
+    vi.unstubAllEnvs()
+    vi.unstubAllGlobals()
+  })
 
   it('returns activities that match the schema', async () => {
     mockResponse({ data: { activities: [activity] } })
