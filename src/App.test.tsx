@@ -1,8 +1,10 @@
-import { render, screen } from '@testing-library/react'
+import { act, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import App from './App'
+
+afterEach(() => vi.useRealTimers())
 
 describe('App static layout', () => {
   it('renders every page section with the agreed anchor ids', () => {
@@ -71,5 +73,49 @@ describe('Phase 3 navigation', () => {
     expect(link).toHaveAttribute('href', '#witness-story')
     await user.click(link)
     expect(menuButton).toHaveAttribute('aria-expanded', 'false')
+  })
+})
+
+describe('Phase 3 turtle image carousel', () => {
+  it('keeps arrows, dots and the current image in sync', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    const position = screen.getByRole('status', { name: '照片位置' })
+
+    expect(position).toHaveTextContent('第 2 張，共 6 張')
+    await user.click(screen.getAllByRole('button', { name: '下一張照片' })[0])
+    expect(position).toHaveTextContent('第 3 張，共 6 張')
+    await user.click(screen.getAllByRole('button', { name: '上一張照片' })[0])
+    expect(position).toHaveTextContent('第 2 張，共 6 張')
+    await user.click(screen.getByRole('button', { name: '顯示第 5 張照片' }))
+    expect(position).toHaveTextContent('第 5 張，共 6 張')
+    await user.keyboard('{ArrowRight}')
+    expect(position).toHaveTextContent('第 6 張，共 6 張')
+  })
+
+  it('loops at both ends', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    const position = screen.getByRole('status', { name: '照片位置' })
+
+    await user.click(screen.getByRole('button', { name: '顯示第 1 張照片' }))
+    await user.click(screen.getAllByRole('button', { name: '上一張照片' })[0])
+    expect(position).toHaveTextContent('第 6 張，共 6 張')
+    await user.click(screen.getAllByRole('button', { name: '下一張照片' })[0])
+    expect(position).toHaveTextContent('第 1 張，共 6 張')
+  })
+
+  it('auto-advances after five seconds and resets after user input', () => {
+    vi.useFakeTimers()
+    render(<App />)
+    const position = screen.getByRole('status', { name: '照片位置' })
+
+    act(() => vi.advanceTimersByTime(5000))
+    expect(position).toHaveTextContent('第 3 張，共 6 張')
+    act(() => screen.getAllByRole('button', { name: '下一張照片' })[0].click())
+    act(() => vi.advanceTimersByTime(4999))
+    expect(position).toHaveTextContent('第 4 張，共 6 張')
+    act(() => vi.advanceTimersByTime(1))
+    expect(position).toHaveTextContent('第 5 張，共 6 張')
   })
 })

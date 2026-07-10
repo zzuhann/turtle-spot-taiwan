@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import Autoplay from 'embla-carousel-autoplay'
+import useEmblaCarousel from 'embla-carousel-react'
 
 const turtleDetails = [
   ['名字', '淡定哥'],
@@ -43,6 +45,15 @@ const navItems = [
     active: false,
   },
 ]
+
+const carouselSlides = [
+  { name: 'left', alt: '淡定哥左臉辨識照' },
+  { name: 'main', alt: '綠蠵龜游過珊瑚礁' },
+  { name: 'right', alt: '淡定哥右臉辨識照' },
+  { name: 'left', alt: '淡定哥左臉辨識照' },
+  { name: 'main', alt: '綠蠵龜游過珊瑚礁' },
+  { name: 'right', alt: '淡定哥右臉辨識照' },
+] as const
 
 function TurtlePicture({
   name,
@@ -263,84 +274,128 @@ function Information() {
 }
 
 function Carousel() {
+  const [current, setCurrent] = useState(1)
+  const [autoplay] = useState(() =>
+    Autoplay({ delay: 5000, stopOnInteraction: false }),
+  )
+  const [carouselRef, api] = useEmblaCarousel(
+    { align: 'center', loop: true, startIndex: 1 },
+    [autoplay],
+  )
+
+  useEffect(() => {
+    if (!api) return
+    const syncCurrent = () => setCurrent(api.selectedScrollSnap())
+    syncCurrent()
+    api.on('select', syncCurrent)
+    return () => {
+      api.off('select', syncCurrent)
+    }
+  }, [api])
+
+  const select = (index: number) => {
+    api?.scrollTo(index)
+    autoplay.reset()
+  }
+
+  const move = (direction: 'previous' | 'next') => {
+    if (direction === 'previous') api?.scrollPrev()
+    else api?.scrollNext()
+    autoplay.reset()
+  }
+
   return (
     <section
       id="turtle-carousel"
       aria-label="海龜照片輪播"
-      className="relative overflow-hidden rounded-b-3xl bg-black-100 py-20 desktop:h-[780px] desktop:py-0"
+      className="relative overflow-hidden rounded-b-3xl bg-black-100 py-20 desktop:h-[780px] desktop:py-[120px]"
+      onKeyDownCapture={(event) => {
+        if (event.key === 'ArrowLeft') move('previous')
+        if (event.key === 'ArrowRight') move('next')
+      }}
     >
-      <div className="absolute left-[calc(50%-1264px)] top-[120px] hidden h-[510px] w-[680px] opacity-50 desktop:block">
-        <TurtlePicture
-          name="main"
-          alt=""
-          width={500}
-          height={334}
-          className="h-full w-full rounded-2xl object-cover"
-        />
+      <div
+        className="mx-auto w-[calc(100%-48px)] overflow-hidden tablet:overflow-visible desktop:w-full"
+        ref={carouselRef}
+        role="group"
+        aria-label="照片滑動區"
+      >
+        <div className="flex touch-pan-y touch-pinch-zoom">
+          {carouselSlides.map((slide, index) => (
+            <div
+              className={`min-w-0 flex-[0_0_100%] px-0 transition-opacity duration-500 tablet:px-2 desktop:flex-[0_0_944px] desktop:px-28 ${index === current ? 'opacity-100' : 'opacity-50'}`}
+              key={index}
+            >
+              <TurtlePicture
+                name={slide.name}
+                alt={index === current ? slide.alt : ''}
+                width={500}
+                height={334}
+                className="aspect-[500/380] w-full rounded-xl object-cover tablet:aspect-[500/334] desktop:h-[540px] desktop:rounded-2xl"
+              />
+            </div>
+          ))}
+        </div>
       </div>
-      <div className="absolute right-[calc(50%-1264px)] top-[120px] hidden h-[510px] w-[680px] opacity-50 desktop:block">
-        <TurtlePicture
-          name="main"
-          alt=""
-          width={500}
-          height={334}
-          className="h-full w-full rounded-2xl object-cover"
-        />
-      </div>
-      <div className="flex items-center justify-center gap-6 desktop:gap-20 desktop:pt-[120px]">
+      <div className="pointer-events-none absolute left-1/2 top-[390px] hidden w-[1008px] -translate-x-1/2 -translate-y-1/2 justify-between desktop:flex">
         <button
-          className="carousel-button hidden desktop:grid"
+          className="carousel-button pointer-events-auto grid"
           type="button"
           aria-label="上一張照片"
+          onClick={() => move('previous')}
         >
           <img src="/icons/arrow-left.svg" alt="" width="48" height="48" />
         </button>
-        <div className="w-[calc(100%-48px)] max-w-[720px]">
-          <TurtlePicture
-            name="main"
-            alt="綠蠵龜游過珊瑚礁"
-            width={500}
-            height={334}
-            className="aspect-[500/380] w-full rounded-xl object-cover tablet:aspect-[500/334] desktop:h-[540px] desktop:rounded-2xl"
-          />
-          <div className="mt-4 flex w-full items-center justify-center gap-6 desktop:mt-10">
-            <button
-              className="carousel-button desktop:hidden"
-              type="button"
-              aria-label="上一張照片"
-            >
-              <img src="/icons/arrow-left.svg" alt="" width="48" height="48" />
-            </button>
-            <div
-              className="flex items-center gap-1.5"
-              aria-label="第 2 張，共 6 張"
-            >
-              <span className="h-1.5 w-1.5 rounded-full bg-fff desktop:size-2.5 desktop:bg-white" />
-              <span className="h-1.5 w-3 rounded-full bg-black-700 desktop:h-2.5 desktop:w-6" />
-              {Array.from({ length: 4 }, (_, index) => (
-                <span
-                  className="h-1.5 w-1.5 rounded-full bg-fff desktop:size-2.5 desktop:bg-white"
-                  key={index}
-                />
-              ))}
-            </div>
-            <button
-              className="carousel-button desktop:hidden"
-              type="button"
-              aria-label="下一張照片"
-            >
-              <img src="/icons/arrow-right.svg" alt="" width="48" height="48" />
-            </button>
-          </div>
-        </div>
         <button
-          className="carousel-button hidden desktop:grid"
+          className="carousel-button pointer-events-auto grid"
           type="button"
           aria-label="下一張照片"
+          onClick={() => move('next')}
         >
           <img src="/icons/arrow-right.svg" alt="" width="48" height="48" />
         </button>
       </div>
+      <div className="mt-4 flex items-center justify-center gap-6 desktop:mt-10">
+        <button
+          className="carousel-button desktop:hidden"
+          type="button"
+          aria-label="上一張照片"
+          onClick={() => move('previous')}
+        >
+          <img src="/icons/arrow-left.svg" alt="" width="48" height="48" />
+        </button>
+        <div className="flex items-center gap-1.5">
+          {carouselSlides.map((_, index) => (
+            <button
+              className="grid place-items-center"
+              type="button"
+              aria-label={`顯示第 ${index + 1} 張照片`}
+              aria-current={index === current ? 'true' : undefined}
+              key={index}
+              onClick={() => select(index)}
+            >
+              <span
+                className={
+                  index === current
+                    ? 'h-1.5 w-3 rounded-full bg-black-700 desktop:h-2.5 desktop:w-6'
+                    : 'size-1.5 rounded-full bg-fff desktop:size-2.5 desktop:bg-white'
+                }
+              />
+            </button>
+          ))}
+        </div>
+        <button
+          className="carousel-button desktop:hidden"
+          type="button"
+          aria-label="下一張照片"
+          onClick={() => move('next')}
+        >
+          <img src="/icons/arrow-right.svg" alt="" width="48" height="48" />
+        </button>
+      </div>
+      <p className="sr-only" role="status" aria-label="照片位置">
+        第 {current + 1} 張，共 {carouselSlides.length} 張
+      </p>
     </section>
   )
 }

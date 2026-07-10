@@ -4,6 +4,21 @@ import { afterEach } from 'vitest'
 
 afterEach(cleanup)
 
+class ObserverMock {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+}
+
+Object.defineProperty(window, 'IntersectionObserver', {
+  writable: true,
+  value: ObserverMock,
+})
+Object.defineProperty(window, 'ResizeObserver', {
+  writable: true,
+  value: ObserverMock,
+})
+
 const mediaQueries = new Map<string, MediaQueryList>()
 
 Object.defineProperty(window, 'matchMedia', {
