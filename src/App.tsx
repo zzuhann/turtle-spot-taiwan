@@ -154,7 +154,7 @@ function Carousel() {
       aria-label="海龜照片輪播"
       className="relative overflow-hidden rounded-b-3xl bg-black-100 py-20 desktop:h-[780px] desktop:py-0"
     >
-      <div className="absolute left-[-545px] top-[120px] hidden h-[510px] w-[680px] opacity-50 desktop:block">
+      <div className="absolute left-[calc(50%-1264px)] top-[120px] hidden h-[510px] w-[680px] opacity-50 desktop:block">
         <TurtlePicture
           name="main"
           alt=""
@@ -163,7 +163,7 @@ function Carousel() {
           className="h-full w-full rounded-2xl object-cover"
         />
       </div>
-      <div className="absolute right-[-545px] top-[120px] hidden h-[510px] w-[680px] opacity-50 desktop:block">
+      <div className="absolute right-[calc(50%-1264px)] top-[120px] hidden h-[510px] w-[680px] opacity-50 desktop:block">
         <TurtlePicture
           name="main"
           alt=""
