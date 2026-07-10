@@ -280,7 +280,7 @@ function WitnessStory() {
       id="witness-story"
       className="relative flex h-[536px] tablet:h-[760px] items-end justify-center overflow-hidden bg-ocean-light"
     >
-      <h2 className="section-word top-1/2 text-white">
+      <h2 className="section-word top-1/2 -translate-y-1/2 text-white">
         Witness Story Witness Story
       </h2>
       <article className="relative z-[1] mx-auto flex h-[496px] w-[311px] flex-col rounded-t-[40px] bg-black-700 pt-10 text-center text-white tablet:h-[680px] tablet:w-[512px] desktop:w-[560px]">
