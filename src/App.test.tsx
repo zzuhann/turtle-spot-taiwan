@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 
 import App from './App'
@@ -37,5 +38,28 @@ describe('App static layout', () => {
     expect(
       container.querySelectorAll('picture source[media]').length,
     ).toBeGreaterThanOrEqual(4)
+  })
+})
+
+describe('Phase 3 navigation', () => {
+  it('opens the menu and closes it after Escape or an anchor click', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+
+    const menuButton = screen.getByRole('button', { name: '開啟選單' })
+    await user.click(menuButton)
+    expect(menuButton).toHaveAttribute('aria-expanded', 'true')
+    expect(
+      screen.getByRole('navigation', { name: '頁面導覽' }),
+    ).toBeInTheDocument()
+
+    await user.keyboard('{Escape}')
+    expect(menuButton).toHaveAttribute('aria-expanded', 'false')
+
+    await user.click(menuButton)
+    const link = screen.getByRole('link', { name: '目擊回報' })
+    expect(link).toHaveAttribute('href', '#witness-story')
+    await user.click(link)
+    expect(menuButton).toHaveAttribute('aria-expanded', 'false')
   })
 })

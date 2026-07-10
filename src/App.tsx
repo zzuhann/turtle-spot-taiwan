@@ -1,3 +1,5 @@
+import { useEffect, useState } from 'react'
+
 const turtleDetails = [
   ['名字', '淡定哥'],
   ['品種', '綠蠵龜'],
@@ -40,19 +42,38 @@ function TurtlePicture({
 }
 
 function Header() {
+  const [isOpen, setIsOpen] = useState(false)
+
+  useEffect(() => {
+    if (!isOpen) return
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsOpen(false)
+    }
+    window.addEventListener('keydown', closeOnEscape)
+    return () => window.removeEventListener('keydown', closeOnEscape)
+  }, [isOpen])
+
   return (
-    <header className="fixed inset-x-0 top-0 z-10 flex h-11 items-center justify-between pl-4 desktop:h-16 desktop:pl-6">
+    <header
+      className={`fixed inset-x-0 top-0 z-10 flex h-10 items-center justify-between pl-4 desktop:h-16 desktop:pl-6 ${isOpen ? 'bg-black-700 text-white' : ''}`}
+    >
       <a
         className="flex min-h-11 items-center gap-2 text-base font-black desktop:gap-4 desktop:text-2xl"
         href="#information"
         aria-label="Turtle Spot Taiwan 首頁"
       >
-        <img src="/icons/logo.svg" alt="" width="22" height="22" />
+        <img
+          className={isOpen ? 'brightness-0 invert' : ''}
+          src="/icons/logo.svg"
+          alt=""
+          width="22"
+          height="22"
+        />
         Turtle Spot Taiwan
       </a>
       <div className="flex h-full items-center rounded-bl-xl bg-black-700 text-white">
         <button
-          className="min-h-11 min-w-12 px-3 text-base font-bold uppercase tracking-[1.6px] desktop:min-w-[76px] desktop:px-[26px]"
+          className="h-10 min-w-12 px-3 text-base font-bold uppercase tracking-[1.6px] desktop:h-16 desktop:min-w-[76px] desktop:px-[26px]"
           type="button"
           aria-label="切換語言"
         >
@@ -60,24 +81,101 @@ function Header() {
         </button>
         <span className="h-full w-px bg-black-600" />
         <button
-          className="grid min-h-11 min-w-12 place-items-center px-3 desktop:min-w-[76px] desktop:px-[26px]"
+          className="grid h-10 min-w-12 place-items-center px-3 desktop:h-16 desktop:min-w-[76px] desktop:px-[26px]"
           type="button"
           aria-label="切換聲音"
         >
-          <img src="/icons/sound.svg" alt="" width="24" height="24" />
+          <img
+            className="brightness-0 invert"
+            src="/icons/sound.svg"
+            alt=""
+            width="24"
+            height="24"
+          />
         </button>
         <span className="h-full w-px bg-black-600" />
         <button
-          className="flex min-h-11 min-w-12 items-center justify-center gap-2 px-3 desktop:min-w-[118px] desktop:px-[26px]"
+          className="flex h-10 min-w-12 items-center justify-center gap-2 px-3 desktop:h-16 desktop:min-w-[118px] desktop:px-[26px]"
           type="button"
-          aria-label="開啟選單"
+          aria-label={isOpen ? '關閉選單' : '開啟選單'}
+          aria-expanded={isOpen}
+          aria-controls="site-navigation"
+          onClick={() => setIsOpen((open) => !open)}
         >
-          <img src="/icons/menu.svg" alt="" width="24" height="24" />
+          <img
+            className={isOpen ? 'desktop:hidden' : ''}
+            src="/icons/menu.svg"
+            alt=""
+            width="24"
+            height="24"
+          />
+          {isOpen && (
+            <span
+              className="relative hidden size-6 desktop:block"
+              aria-hidden="true"
+            >
+              <span className="absolute left-1 top-1/2 h-0.5 w-4 -translate-y-1/2 rotate-45 bg-white" />
+              <span className="absolute left-1 top-1/2 h-0.5 w-4 -translate-y-1/2 -rotate-45 bg-white" />
+            </span>
+          )}
           <span className="hidden text-base font-bold uppercase tracking-[1.6px] desktop:inline">
             Menu
           </span>
         </button>
       </div>
+      {isOpen && (
+        <nav
+          id="site-navigation"
+          aria-label="頁面導覽"
+          className="absolute inset-x-0 top-full -z-10 flex h-[470px] flex-col items-end gap-10 rounded-b-3xl bg-black-700 p-10 text-right font-['Noto_Sans_TC'] text-white desktop:h-[496px] desktop:items-start desktop:gap-20 desktop:rounded-b-[40px] desktop:px-[clamp(40px,calc(38.702vw_-_356.308px),201px)] desktop:pt-[120px] desktop:text-left"
+        >
+          <div className="flex w-full flex-col text-base font-medium leading-[1.8] desktop:flex-row desktop:gap-[clamp(24px,calc(13.462vw_-_113.846px),80px)] desktop:leading-[1.6]">
+            {[
+              ['海龜地圖', 'Map', '#information'],
+              ['文章分享', 'Article', '#witness-story'],
+              ['關於我們', 'About', '#information'],
+              ['教育資源', 'Resources', '#favorite-dive-site'],
+              ['目擊回報', 'Report Sightings', '#witness-story'],
+            ].map(([label, english, href], index) => (
+              <a
+                className={`min-h-11 uppercase ${index === 0 ? 'text-ocean-light' : 'text-white'}`}
+                href={href}
+                aria-label={label}
+                key={label}
+                onClick={() => setIsOpen(false)}
+              >
+                <span className="block desktop:text-lg desktop:tracking-[0.36px]">
+                  {label}
+                </span>
+                <strong className="hidden whitespace-nowrap text-[2rem] font-black leading-[1.4] normal-case desktop:block">
+                  {english}
+                </strong>
+              </a>
+            ))}
+          </div>
+          <div className="flex w-full flex-col items-end gap-10 desktop:flex-row desktop:items-start desktop:gap-20">
+            <div className="flex flex-col gap-1 desktop:gap-2">
+              <span className="text-sm font-normal leading-[1.8] text-black-100 desktop:text-base">
+                聯絡我們 ——
+              </span>
+              <a
+                className="text-base font-bold leading-[1.4] desktop:text-2xl"
+                href="mailto:info@gmail.com"
+              >
+                info@gmail.com
+              </a>
+            </div>
+            <div className="flex flex-col gap-1 desktop:gap-2">
+              <span className="text-sm font-normal leading-[1.8] text-black-100 desktop:text-base">
+                追蹤我們 ——
+              </span>
+              <p className="text-base font-bold leading-[1.4] desktop:text-2xl">
+                facebook / instagram
+              </p>
+            </div>
+          </div>
+        </nav>
+      )}
     </header>
   )
 }
