@@ -11,6 +11,39 @@ const turtleDetails = [
   ['回報者', '陳坤田'],
 ]
 
+const navItems = [
+  {
+    label: '海龜地圖',
+    english: 'Map',
+    href: '#information',
+    active: true,
+  },
+  {
+    label: '文章分享',
+    english: 'Article',
+    href: '#witness-story',
+    active: false,
+  },
+  {
+    label: '關於我們',
+    english: 'About',
+    href: '#information',
+    active: false,
+  },
+  {
+    label: '教育資源',
+    english: 'Resources',
+    href: '#favorite-dive-site',
+    active: false,
+  },
+  {
+    label: '目擊回報',
+    english: 'Report Sightings',
+    href: '#witness-story',
+    active: false,
+  },
+]
+
 function TurtlePicture({
   name,
   alt,
@@ -58,7 +91,7 @@ function Header() {
       className={`fixed inset-x-0 top-0 z-10 flex h-10 items-center justify-between pl-4 desktop:h-16 desktop:pl-6 ${isOpen ? 'bg-black-700 text-white' : ''}`}
     >
       <a
-        className="flex min-h-11 items-center gap-2 text-base font-black desktop:gap-4 desktop:text-2xl"
+        className="flex h-10 items-center gap-2 text-base font-black desktop:h-16 desktop:gap-4 desktop:text-2xl"
         href="#information"
         aria-label="Turtle Spot Taiwan 首頁"
       >
@@ -99,25 +132,15 @@ function Header() {
           type="button"
           aria-label={isOpen ? '關閉選單' : '開啟選單'}
           aria-expanded={isOpen}
-          aria-controls="site-navigation"
+          aria-controls={isOpen ? 'site-navigation' : undefined}
           onClick={() => setIsOpen((open) => !open)}
         >
           <img
-            className={isOpen ? 'desktop:hidden' : ''}
-            src="/icons/menu.svg"
+            src={isOpen ? '/icons/close.svg' : '/icons/menu.svg'}
             alt=""
             width="24"
             height="24"
           />
-          {isOpen && (
-            <span
-              className="relative hidden size-6 desktop:block"
-              aria-hidden="true"
-            >
-              <span className="absolute left-1 top-1/2 h-0.5 w-4 -translate-y-1/2 rotate-45 bg-white" />
-              <span className="absolute left-1 top-1/2 h-0.5 w-4 -translate-y-1/2 -rotate-45 bg-white" />
-            </span>
-          )}
           <span className="hidden text-base font-bold uppercase tracking-[1.6px] desktop:inline">
             Menu
           </span>
@@ -130,15 +153,9 @@ function Header() {
           className="absolute inset-x-0 top-full -z-10 flex h-[470px] flex-col items-end gap-10 rounded-b-3xl bg-black-700 p-10 text-right font-['Noto_Sans_TC'] text-white desktop:h-[496px] desktop:items-start desktop:gap-20 desktop:rounded-b-[40px] desktop:px-[clamp(40px,calc(38.702vw_-_356.308px),201px)] desktop:pt-[120px] desktop:text-left"
         >
           <div className="flex w-full flex-col text-base font-medium leading-[1.8] desktop:flex-row desktop:gap-[clamp(24px,calc(13.462vw_-_113.846px),80px)] desktop:leading-[1.6]">
-            {[
-              ['海龜地圖', 'Map', '#information'],
-              ['文章分享', 'Article', '#witness-story'],
-              ['關於我們', 'About', '#information'],
-              ['教育資源', 'Resources', '#favorite-dive-site'],
-              ['目擊回報', 'Report Sightings', '#witness-story'],
-            ].map(([label, english, href], index) => (
+            {navItems.map(({ label, english, href, active }) => (
               <a
-                className={`min-h-11 uppercase ${index === 0 ? 'text-ocean-light' : 'text-white'}`}
+                className={`min-h-11 uppercase ${active ? 'text-ocean-light' : 'text-white'}`}
                 href={href}
                 aria-label={label}
                 key={label}

@@ -47,14 +47,24 @@ describe('Phase 3 navigation', () => {
     render(<App />)
 
     const menuButton = screen.getByRole('button', { name: '開啟選單' })
+    expect(menuButton).not.toHaveAttribute('aria-controls')
     await user.click(menuButton)
     expect(menuButton).toHaveAttribute('aria-expanded', 'true')
+    expect(menuButton).toHaveAttribute('aria-controls', 'site-navigation')
+    expect(menuButton.querySelector('img')).toHaveAttribute(
+      'src',
+      '/icons/close.svg',
+    )
     expect(
       screen.getByRole('navigation', { name: '頁面導覽' }),
     ).toBeInTheDocument()
 
     await user.keyboard('{Escape}')
     expect(menuButton).toHaveAttribute('aria-expanded', 'false')
+    expect(menuButton.querySelector('img')).toHaveAttribute(
+      'src',
+      '/icons/menu.svg',
+    )
 
     await user.click(menuButton)
     const link = screen.getByRole('link', { name: '目擊回報' })
