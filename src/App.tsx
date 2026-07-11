@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react'
 import Autoplay from 'embla-carousel-autoplay'
 import useEmblaCarousel from 'embla-carousel-react'
+import { QueryClientProvider } from '@tanstack/react-query'
+import { queryClient } from './lib/queryClient'
+import { useActivities } from './hooks/useActivities'
 
 const turtleDetails = [
   ['名字', '淡定哥'],
@@ -461,6 +464,9 @@ function FavoriteDiveSite() {
 }
 
 function WitnessStory() {
+  const { data } = useActivities()
+  const activity = data?.[0]
+
   return (
     <section
       id="witness-story"
@@ -512,25 +518,33 @@ function WitnessStory() {
             目擊動態
           </p>
         </div>
-        <div className="absolute top-[124px] tablet:top-[144px] left-1/2 -translate-x-1/2">
-          <time className="text-xl font-bold tablet:text-[1.75rem] tablet:leading-[1.6] tablet:tracking-[0.56px]">
-            2018/05/14
-          </time>
-          <h3 className="mx-auto mt-6 flex flex-col items-center gap-[11px] text-lg font-medium tablet:mt-10 tablet:text-[1.75rem] tablet:font-bold tablet:leading-[1.6] tablet:tracking-[0.56px]">
-            <span className="bg-white px-3 py-1 text-black-700 tablet:px-5 tablet:py-2">
-              最新目擊!!!
-            </span>
-            <span className="bg-white px-3 py-1 text-black-700 tablet:px-5 tablet:py-2">
-              花瓶岩到美人洞
-            </span>
-          </h3>
-        </div>
-        <a
-          className="absolute bottom-10 tablet:bottom-[80.5px] left-1/2 -translate-x-1/2 inline-flex px-4 py-2 tablet:px-6 tablet:py-3 items-center rounded-full bg-ocean-light text-sm font-bold text-black-700 tablet:mt-[185px] tablet:text-lg"
-          href="#witness-story"
-        >
-          VIEW POST
-        </a>
+        {activity && (
+          <div className="absolute top-[124px] tablet:top-[144px] left-1/2 -translate-x-1/2">
+            <time className="text-xl font-bold tablet:text-[1.75rem] tablet:leading-[1.6] tablet:tracking-[0.56px]">
+              {activity.date}
+            </time>
+            <h3 className="mx-auto mt-6 flex flex-col items-center gap-[11px] text-lg font-medium tablet:mt-10 tablet:text-[1.75rem] tablet:font-bold tablet:leading-[1.6] tablet:tracking-[0.56px]">
+              <span className="bg-white px-3 py-1 text-black-700 tablet:px-5 tablet:py-2">
+                {activity.title}
+              </span>
+              {activity.description && (
+                <span className="line-clamp-4 max-w-[263px] bg-white px-3 py-1 text-black-700 tablet:line-clamp-3 tablet:max-w-[416px] tablet:px-5 tablet:py-2 desktop:max-w-[464px]">
+                  {activity.description}
+                </span>
+              )}
+            </h3>
+          </div>
+        )}
+        {activity?.post_link && (
+          <a
+            className="absolute bottom-10 tablet:bottom-[80.5px] left-1/2 -translate-x-1/2 inline-flex px-4 py-2 tablet:px-6 tablet:py-3 items-center rounded-full bg-ocean-light text-sm font-bold text-black-700 tablet:mt-[185px] tablet:text-lg"
+            href={activity.post_link}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            VIEW POST
+          </a>
+        )}
       </article>
     </section>
   )
@@ -573,16 +587,18 @@ function Footer() {
 
 function App() {
   return (
-    <div className="relative min-w-80 overflow-x-hidden bg-ocean-light text-black-700">
-      <Header />
-      <main>
-        <Information />
-        <Carousel />
-        <FavoriteDiveSite />
-        <WitnessStory />
-      </main>
-      <Footer />
-    </div>
+    <QueryClientProvider client={queryClient}>
+      <div className="relative min-w-80 overflow-x-hidden bg-ocean-light text-black-700">
+        <Header />
+        <main>
+          <Information />
+          <Carousel />
+          <FavoriteDiveSite />
+          <WitnessStory />
+        </main>
+        <Footer />
+      </div>
+    </QueryClientProvider>
   )
 }
 

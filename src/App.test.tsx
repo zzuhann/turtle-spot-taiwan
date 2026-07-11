@@ -1,10 +1,32 @@
 import { act, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import App from './App'
+import { queryClient } from './lib/queryClient'
 
-afterEach(() => vi.useRealTimers())
+function mockActivitiesResponse(activities: unknown[]) {
+  vi.stubGlobal(
+    'fetch',
+    vi.fn().mockResolvedValue(
+      new Response(JSON.stringify({ data: { activities } }), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' },
+      }),
+    ),
+  )
+}
+
+beforeEach(() => {
+  vi.stubEnv('VITE_GRAPHQL_ENDPOINT', 'https://example.test/graphql')
+  mockActivitiesResponse([])
+})
+afterEach(() => {
+  vi.useRealTimers()
+  vi.unstubAllEnvs()
+  vi.unstubAllGlobals()
+  queryClient.clear()
+})
 
 describe('App static layout', () => {
   it('renders every page section with the agreed anchor ids', () => {
@@ -132,5 +154,41 @@ describe('Phase 3 turtle image carousel', () => {
     expect(dots).toHaveAccessibleName('照片導覽，第 4 張，共 6 張')
     act(() => vi.advanceTimersByTime(1))
     expect(dots).toHaveAccessibleName('照片導覽，第 5 張，共 6 張')
+  })
+})
+
+describe('Phase 4 witness story data', () => {
+  const activity = {
+    title: '小琉球海龜目擊',
+    description: '在美人洞附近發現一隻成年綠蠵龜。',
+    post_link: 'https://example.com/post',
+    date: '2026-06-01',
+  }
+
+  it('shows date, title, description and a safe VIEW POST link once the query resolves', async () => {
+    mockActivitiesResponse([activity])
+    render(<App />)
+
+    expect(await screen.findByText(activity.date)).toBeInTheDocument()
+    expect(screen.getByText(activity.title)).toBeInTheDocument()
+    expect(screen.getByText(activity.description)).toBeInTheDocument()
+
+    const link = screen.getByRole('link', { name: 'VIEW POST' })
+    expect(link).toHaveAttribute('href', activity.post_link)
+    expect(link).toHaveAttribute('target', '_blank')
+    expect(link).toHaveAttribute('rel', 'noopener noreferrer')
+  })
+
+  it('hides the description and VIEW POST link when they are null', async () => {
+    mockActivitiesResponse([
+      { ...activity, description: null, post_link: null },
+    ])
+    render(<App />)
+
+    expect(await screen.findByText(activity.title)).toBeInTheDocument()
+    expect(screen.queryByText(activity.description)).not.toBeInTheDocument()
+    expect(
+      screen.queryByRole('link', { name: 'VIEW POST' }),
+    ).not.toBeInTheDocument()
   })
 })
