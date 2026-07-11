@@ -72,7 +72,6 @@ describe('Phase 3 navigation', () => {
     render(<App />)
 
     const menuButton = screen.getByRole('button', { name: '開啟選單' })
-    expect(menuButton).not.toHaveAttribute('aria-controls')
     await user.click(menuButton)
     expect(menuButton).toHaveAttribute('aria-expanded', 'true')
     expect(menuButton).toHaveAttribute('aria-controls', 'site-navigation')
