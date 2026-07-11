@@ -152,7 +152,7 @@ API 回傳由 Zod 在 runtime 逐筆驗證，避免只依賴 TypeScript compile-
 
 - 實作 Header 展開選單與頁內錨點。
 - 實作 Turtle Image Carousel。
-- 實作 Information、Favorite Dive Site 跑馬燈。
+- 實作 Information、Favorite Dive Site 無限跑馬燈。
 - Witness Story 箭頭使用 `ocean-light`，Turtle Image Carousel 箭頭維持白色。
 - 補齊鍵盤操作。
 
