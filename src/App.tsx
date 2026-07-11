@@ -472,14 +472,24 @@ function WitnessStory() {
           type="button"
           aria-label="上一則目擊動態"
         >
-          <img src="/icons/arrow-left.svg" alt="" width="40" height="40" />
+          <img
+            src="/icons/arrow-left-ocean.svg"
+            alt=""
+            width="40"
+            height="40"
+          />
         </button>
         <button
           className="carousel-button absolute left-full top-1/2 z-10 ml-4 desktop:ml-10 hidden -translate-y-1/2 tablet:grid"
           type="button"
           aria-label="下一則目擊動態"
         >
-          <img src="/icons/arrow-right.svg" alt="" width="48" height="48" />
+          <img
+            src="/icons/arrow-right-ocean.svg"
+            alt=""
+            width="48"
+            height="48"
+          />
         </button>
         <div className="px-4 tablet:px-6">
           <div className="mb-5 flex gap-1.5 tablet:mb-4" aria-hidden="true">
