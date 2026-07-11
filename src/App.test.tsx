@@ -192,3 +192,57 @@ describe('Phase 4 witness story data', () => {
     ).not.toBeInTheDocument()
   })
 })
+
+describe('Phase 4 witness story query states', () => {
+  afterEach(() => {
+    queryClient.setDefaultOptions({
+      queries: { retry: 1, staleTime: 5 * 60 * 1000 },
+    })
+  })
+
+  it('shows a status-role loading state while the query is in flight', async () => {
+    let resolveFetch: (response: Response) => void = () => {}
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockReturnValue(
+        new Promise<Response>((resolve) => {
+          resolveFetch = resolve
+        }),
+      ),
+    )
+
+    render(<App />)
+
+    expect(screen.getByRole('status')).toHaveTextContent('目擊動態載入中')
+
+    resolveFetch(
+      new Response(JSON.stringify({ data: { activities: [] } }), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' },
+      }),
+    )
+    await screen.findByText('目前沒有目擊動態')
+  })
+
+  it('shows an alert-role error state when the request fails', async () => {
+    queryClient.setDefaultOptions({ queries: { retry: false } })
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue(new Response('', { status: 500 })),
+    )
+
+    render(<App />)
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Activities request failed: 500',
+    )
+  })
+
+  it('shows an empty state when there are no activities', async () => {
+    mockActivitiesResponse([])
+
+    render(<App />)
+
+    expect(await screen.findByText('目前沒有目擊動態')).toBeInTheDocument()
+  })
+})

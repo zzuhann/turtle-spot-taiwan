@@ -464,8 +464,9 @@ function FavoriteDiveSite() {
 }
 
 function WitnessStory() {
-  const { data } = useActivities()
+  const { data, isLoading, isError, error } = useActivities()
   const activity = data?.[0]
+  const isEmpty = !isLoading && !isError && data?.length === 0
 
   return (
     <section
@@ -518,6 +519,27 @@ function WitnessStory() {
             目擊動態
           </p>
         </div>
+        {isLoading && (
+          <p
+            role="status"
+            className="absolute top-[124px] tablet:top-[144px] left-1/2 w-[263px] -translate-x-1/2 px-6 text-base font-medium text-white/80"
+          >
+            目擊動態載入中...
+          </p>
+        )}
+        {isError && (
+          <p
+            role="alert"
+            className="absolute top-[124px] tablet:top-[144px] left-1/2 w-[263px] -translate-x-1/2 px-6 text-base font-medium text-white"
+          >
+            {error?.message ?? '無法載入目擊動態，請稍後再試'}
+          </p>
+        )}
+        {isEmpty && (
+          <p className="absolute top-[124px] tablet:top-[144px] left-1/2 w-[263px] -translate-x-1/2 px-6 text-base font-medium text-white/80">
+            目前沒有目擊動態
+          </p>
+        )}
         {activity && (
           <div className="absolute top-[124px] tablet:top-[144px] left-1/2 -translate-x-1/2">
             <time className="text-xl font-bold tablet:text-[1.75rem] tablet:leading-[1.6] tablet:tracking-[0.56px]">
