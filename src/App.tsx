@@ -233,11 +233,11 @@ function Information() {
         />
       </div>
 
-      <div className="relative mx-auto w-full rounded-t-[20px] tablet:h-[753px] tablet:max-w-[688px] desktop:h-[800px] desktop:max-w-[922px] desktop:rounded-t-[0]">
-        <h2 className="flex w-full rounded-t-[20px] bg-black-100 px-6 pb-3 pt-4 text-lg font-bold tracking-[0.36px] tablet:h-[57px] desktop:h-[63px] desktop:w-[318px] desktop:px-10 desktop:text-[1.375rem] desktop:tracking-[0.44px]">
+      <div className="relative mx-auto h-[1314px] w-full rounded-t-[20px] tablet:h-[753px] tablet:max-w-[688px] desktop:h-[800px] desktop:max-w-[922px] desktop:rounded-t-[0]">
+        <h2 className="flex h-[57px] w-full rounded-t-[20px] bg-black-100 px-6 pb-3 pt-4 text-lg font-bold tracking-[0.36px] desktop:h-[63px] desktop:w-[318px] desktop:px-10 desktop:text-[1.375rem] desktop:tracking-[0.44px]">
           淡定哥&nbsp;#TW01H0064
         </h2>
-        <div className="flex flex-col gap-y-6 bg-fff px-6 pb-10 pt-6 tablet:grid tablet:h-[696px] tablet:grid-cols-2 tablet:gap-x-4 tablet:px-6 desktop:h-[737px] desktop:gap-x-6 desktop:px-10 desktop:pt-8">
+        <div className="turtle-details flex h-[1257px] flex-col gap-y-6 bg-fff px-6 pb-10 pt-6 tablet:grid tablet:h-[696px] tablet:grid-cols-2 tablet:gap-x-4 tablet:px-6 desktop:h-[737px] desktop:gap-x-6 desktop:px-10 desktop:pt-8">
           {turtleDetails.map(([label, value]) => (
             <p
               className="border-b border-ocean-light pb-2 text-base leading-7 tablet:text-lg tablet:font-medium desktop:first:text-base desktop:first:font-bold"
@@ -246,8 +246,11 @@ function Information() {
               {label}：{value}
             </p>
           ))}
-          <p className="border-b border-ocean-light pb-2 text-base leading-7 tablet:col-span-2 tablet:text-lg tablet:font-medium">
-            外型特徵：背甲中間受傷，2017/03/24記錄到時已經有受傷了，目前看起來還沒好。
+          <p className="flex items-start border-b border-ocean-light pb-2 text-base leading-7 tablet:col-span-2 tablet:text-lg tablet:font-medium">
+            <span className="shrink-0">外型特徵：</span>
+            <span>
+              背甲中間受傷，2017/03/24記錄到時已經有受傷了，目前看起來還沒好。
+            </span>
           </p>
           <figure className="tablet:border-b tablet:border-ocean-light tablet:pb-4">
             <figcaption className="mb-2 text-base tablet:mb-4 tablet:font-bold desktop:leading-[1.6]">
@@ -461,9 +464,9 @@ function WitnessStory() {
   return (
     <section
       id="witness-story"
-      className="relative z-[1] flex h-[536px] items-end justify-center overflow-hidden bg-ocean-light tablet:h-[760px] desktop:-mt-10 desktop:h-[800px] desktop:rounded-b-[40px]"
+      className="relative z-[1] -mt-6 flex h-[560px] items-end justify-center overflow-hidden bg-ocean-light tablet:mt-0 tablet:h-[760px] desktop:-mt-10 desktop:h-[800px] desktop:rounded-b-[40px]"
     >
-      <h2 className="section-word top-1/2 -translate-y-1/2 text-white desktop:top-[320px]">
+      <h2 className="section-word top-[224px] text-white tablet:top-[308px] desktop:top-[320px]">
         Witness Story Witness Story
       </h2>
       <article className="relative z-[1] mx-auto flex h-[496px] w-[311px] flex-col rounded-t-[40px] bg-black-700 pt-10 text-center text-white tablet:h-[680px] tablet:w-[512px] desktop:w-[560px]">

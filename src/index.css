@@ -67,6 +67,14 @@
     animation: marquee 20s linear infinite;
   }
 
+  .turtle-details > p:nth-child(7) {
+    text-transform: uppercase;
+  }
+
+  #witness-story .section-word {
+    left: 137.5px;
+  }
+
   @keyframes marquee {
     to {
       transform: translateX(-50%);
@@ -162,6 +170,10 @@
 
   #witness-story .section-word {
     left: 204px;
+  }
+
+  .turtle-details > p:nth-child(7) {
+    text-transform: none;
   }
 
   /* Figma spec has the witness-story arrows at a fixed 80px, distinct from
