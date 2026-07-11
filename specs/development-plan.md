@@ -15,7 +15,7 @@
 | 程式碼品質 | Oxlint、Prettier                                                |
 | 部署       | Vercel 靜態部署                                                 |
 
-暫不使用 Apollo、全域狀態管理、Carousel 或動畫套件。互動以 React state、CSS transition、CSS animation 與 Pointer Events 實作；若實作階段確認原生方案無法穩定滿足手勢與無障礙需求，再討論新增套件。
+暫不使用 Apollo、全域狀態管理或通用動畫套件。Turtle Image Carousel 經實作討論後，確認以 Embla Carousel 處理拖曳物理、循環與動畫，並使用官方 autoplay plugin 管理自動播放；其餘互動維持 React state、CSS transition、CSS animation 與原生事件。
 
 Carousel、跑馬燈與 Witness Story 暫不預先共用播放 hook。開始實作 Witness Story 時，再依已完成元件的實際重複程度判斷是否抽取共用計時邏輯。
 
@@ -58,7 +58,7 @@ Header 選單只連結頁內錨點，不連至外部頁面，並需呈現 hover�
 - 使用者操作後重新等待 5 秒再恢復自動播放。
 - 當前圖片微幅放大，非當前圖片降低透明度。
 - 左右按鈕、Dots 與當前圖片索引保持同步。
-- 行動裝置可透過水平手勢切換上一張或下一張。
+- 行動裝置可透過 Embla 的水平拖曳切換上一張或下一張。
 
 ### Favorite Dive Site
 
@@ -134,7 +134,7 @@ API 回傳由 Zod 在 runtime 逐筆驗證，避免只依賴 TypeScript compile-
 - 設定 GraphQL endpoint 環境變數。
 - 定義 Zod API schema、推導型別、query function 與 QueryClient。
 - 在測試 setup 建立可切換 `matches` 狀態的 `matchMedia` mock。
-- 定義以 Pointer Events／`userEvent.pointer` 模擬水平手勢的測試方式與共用測試 helper，不新增 touch 模擬套件。
+- 定義以 Pointer Events／`userEvent.pointer` 模擬自有水平手勢的測試方式與共用測試 helper，不新增 touch 模擬套件；Embla Carousel 的套件內部拖曳物理不重複測試。
 
 完成條件：開發、測試及 production build 指令皆可執行，可取得並驗證 activities 資料，且測試可控制 `matchMedia` 狀態及模擬水平手勢。
 
@@ -152,7 +152,7 @@ API 回傳由 Zod 在 runtime 逐筆驗證，避免只依賴 TypeScript compile-
 
 - 實作 Header 展開選單與頁內錨點。
 - 實作 Turtle Image Carousel。
-- 實作 Favorite Dive Site 跑馬燈。
+- 實作 Information、Favorite Dive Site 跑馬燈。
 - Witness Story 箭頭使用 `ocean-light`，Turtle Image Carousel 箭頭維持白色。
 - 補齊鍵盤操作。
 
@@ -199,9 +199,9 @@ API 回傳由 Zod 在 runtime 逐筆驗證，避免只依賴 TypeScript compile-
 1. 每 5 秒自動切換至下一張，最後一張後回到第一張。
 2. 上一張、下一張與 Dot 操作會同步圖片及 active Dot。
 3. 使用者操作後，自動播放計時重新開始。
-4. 水平手勢超過切換門檻時只切換一張，未達門檻時維持原圖。
+4. 水平拖曳依 Embla 的拖曳物理切換圖片，不承諾固定像素門檻。
 5. 所有按鈕可使用鍵盤操作，並具有描述用途的 accessible name。
-6. 手勢案例使用 Pointer Events／`userEvent.pointer` 在 jsdom 中模擬，不依賴瀏覽器原生 TouchEvent。
+6. Embla 的拖曳物理由套件負責，元件測試不重複測試第三方套件內部行為。
 
 ### Header 與響應式
 

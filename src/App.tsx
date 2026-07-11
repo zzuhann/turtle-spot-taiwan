@@ -308,14 +308,10 @@ function Carousel() {
     <section
       id="turtle-carousel"
       aria-label="海龜照片輪播"
-      className="relative overflow-hidden rounded-b-3xl bg-black-100 py-20 desktop:h-[780px] desktop:py-[120px]"
-      onKeyDownCapture={(event) => {
-        if (event.key === 'ArrowLeft') move('previous')
-        if (event.key === 'ArrowRight') move('next')
-      }}
+      className="relative overflow-hidden rounded-b-3xl bg-black-100 px-6 py-20 tablet:px-10 desktop:h-[780px] desktop:rounded-b-[40px] desktop:px-0 desktop:pb-0 desktop:pt-[120px]"
     >
       <div
-        className="mx-auto w-[calc(100%-48px)] overflow-hidden tablet:overflow-visible desktop:w-full"
+        className="mx-auto w-full max-w-[327px] overflow-hidden tablet:max-w-[688px] desktop:max-w-none desktop:overflow-visible"
         ref={carouselRef}
         role="group"
         aria-label="照片滑動區"
@@ -323,16 +319,20 @@ function Carousel() {
         <div className="flex touch-pan-y touch-pinch-zoom">
           {carouselSlides.map((slide, index) => (
             <div
-              className={`min-w-0 flex-[0_0_100%] px-0 transition-opacity duration-500 tablet:px-2 desktop:flex-[0_0_944px] desktop:px-28 ${index === current ? 'opacity-100' : 'opacity-50'}`}
+              className="flex h-[249px] min-w-0 flex-[0_0_100%] items-center justify-center tablet:h-[524px] desktop:h-[540px] desktop:flex-[0_0_924px]"
               key={index}
             >
-              <TurtlePicture
-                name={slide.name}
-                alt={index === current ? slide.alt : ''}
-                width={500}
-                height={334}
-                className="aspect-[500/380] w-full rounded-xl object-cover tablet:aspect-[500/334] desktop:h-[540px] desktop:rounded-2xl"
-              />
+              <div
+                className={`h-[249px] w-full overflow-hidden rounded-xl transition-[opacity,transform] duration-300 tablet:h-[524px] desktop:rounded-2xl ${index === current ? 'scale-100 opacity-100 desktop:h-[540px] desktop:w-[720px]' : 'scale-[0.98] opacity-75 desktop:h-[510px] desktop:w-[680px] desktop:scale-100 desktop:opacity-50'}`}
+              >
+                <TurtlePicture
+                  name={slide.name}
+                  alt={index === current ? slide.alt : ''}
+                  width={500}
+                  height={334}
+                  className="h-full w-full object-cover"
+                />
+              </div>
             </div>
           ))}
         </div>
@@ -364,7 +364,11 @@ function Carousel() {
         >
           <img src="/icons/arrow-left.svg" alt="" width="48" height="48" />
         </button>
-        <div className="flex items-center gap-1.5">
+        <div
+          className="flex items-center gap-1.5 desktop:gap-2.5"
+          role="group"
+          aria-label={`照片導覽，第 ${current + 1} 張，共 ${carouselSlides.length} 張`}
+        >
           {carouselSlides.map((_, index) => (
             <button
               className="grid place-items-center"
@@ -393,9 +397,6 @@ function Carousel() {
           <img src="/icons/arrow-right.svg" alt="" width="48" height="48" />
         </button>
       </div>
-      <p className="sr-only" role="status" aria-label="照片位置">
-        第 {current + 1} 張，共 {carouselSlides.length} 張
-      </p>
     </section>
   )
 }
