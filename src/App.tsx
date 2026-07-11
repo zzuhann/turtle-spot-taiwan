@@ -172,7 +172,7 @@ function Header() {
                 key={label}
                 onClick={() => setIsOpen(false)}
               >
-                <span className="block desktop:text-lg desktop:tracking-[0.36px]">
+                <span className="block whitespace-nowrap desktop:text-lg desktop:tracking-[0.36px]">
                   {label}
                 </span>
                 <strong className="hidden whitespace-nowrap text-[2rem] font-black leading-[1.4] normal-case desktop:block">
@@ -215,7 +215,7 @@ function Information() {
       className="relative overflow-hidden bg-ocean-light pb-0 pt-[120px] desktop:pt-36"
     >
       <h1
-        className="marquee-word top-[192px] text-white tablet:top-[208px] desktop:top-[160px]"
+        className="marquee-word top-[192px] text-white tablet:top-[208px] desktop:top-[224px]"
         aria-label="Information"
       >
         <span className="marquee-track" aria-hidden="true">
@@ -233,14 +233,14 @@ function Information() {
         />
       </div>
 
-      <div className="relative rounded-t-[20px] desktop:rounded-t-[0] mx-auto w-full bg-fff tablet:max-w-[688px] desktop:max-w-[922px]">
-        <h2 className="flex w-full rounded-t-[20px] bg-black-100 px-6 pt-4 pb-3 text-lg font-bold tracking-[0.36px] desktop:absolute desktop:bottom-full desktop:left-0 desktop:inline-flex desktop:w-auto desktop:text-[1.375rem] desktop:tracking-[0.44px]">
+      <div className="relative mx-auto w-full rounded-t-[20px] tablet:max-w-[688px] desktop:h-[800px] desktop:max-w-[922px] desktop:rounded-t-[0]">
+        <h2 className="flex w-full rounded-t-[20px] bg-black-100 px-6 pb-3 pt-4 text-lg font-bold tracking-[0.36px] desktop:h-[63px] desktop:w-[318px] desktop:px-10 desktop:text-[1.375rem] desktop:tracking-[0.44px]">
           淡定哥&nbsp;#TW01H0064
         </h2>
-        <div className="flex flex-col gap-y-6 px-6 pb-10 pt-6 tablet:grid tablet:grid-cols-2 tablet:gap-x-10 tablet:px-10">
+        <div className="flex flex-col gap-y-6 bg-fff px-6 pb-10 pt-6 tablet:grid tablet:grid-cols-2 tablet:gap-x-10 tablet:px-10 desktop:h-[737px] desktop:gap-x-6 desktop:pt-8">
           {turtleDetails.map(([label, value]) => (
             <p
-              className="border-b border-ocean-light pb-2 text-base leading-7 tablet:text-lg tablet:font-medium"
+              className="border-b border-ocean-light pb-2 text-base leading-7 tablet:text-lg tablet:font-medium desktop:first:text-base desktop:first:font-bold"
               key={label}
             >
               {label}：{value}
@@ -250,7 +250,7 @@ function Information() {
             外型特徵：背甲中間受傷，2017/03/24記錄到時已經有受傷了，目前看起來還沒好。
           </p>
           <figure className="tablet:border-b tablet:border-ocean-light tablet:pb-4">
-            <figcaption className="mb-2 text-base tablet:font-bold">
+            <figcaption className="mb-2 text-base tablet:font-bold desktop:mb-4 desktop:leading-[1.6]">
               左臉：
             </figcaption>
             <TurtlePicture
@@ -258,11 +258,11 @@ function Information() {
               alt="淡定哥左臉辨識照"
               width={500}
               height={282}
-              className="aspect-[327/240] w-full rounded object-cover tablet:aspect-[500/282]"
+              className="aspect-[327/240] w-full rounded object-cover tablet:aspect-[500/282] desktop:h-[262px] desktop:aspect-auto"
             />
           </figure>
           <figure className="tablet:border-b tablet:border-ocean-light tablet:pb-4">
-            <figcaption className="mb-2 text-base tablet:font-bold">
+            <figcaption className="mb-2 text-base tablet:font-bold desktop:mb-4 desktop:leading-[1.6]">
               右臉：
             </figcaption>
             <TurtlePicture
@@ -270,7 +270,7 @@ function Information() {
               alt="淡定哥右臉辨識照"
               width={500}
               height={334}
-              className="aspect-[327/240] w-full rounded object-cover tablet:aspect-[500/282]"
+              className="aspect-[327/240] w-full rounded object-cover tablet:aspect-[500/282] desktop:h-[262px] desktop:aspect-auto"
             />
           </figure>
         </div>
@@ -314,7 +314,7 @@ function Carousel() {
     <section
       id="turtle-carousel"
       aria-label="海龜照片輪播"
-      className="relative overflow-hidden rounded-b-3xl bg-black-100 px-6 py-20 tablet:px-10 desktop:h-[780px] desktop:rounded-b-[40px] desktop:px-0 desktop:pb-0 desktop:pt-[120px]"
+      className="relative z-[3] overflow-hidden rounded-b-3xl bg-black-100 px-6 py-20 tablet:px-10 desktop:h-[790px] desktop:rounded-b-[40px] desktop:px-0 desktop:pb-0 desktop:pt-[120px]"
     >
       <div
         className="mx-auto w-full max-w-[327px] overflow-hidden tablet:max-w-[688px] desktop:max-w-none desktop:overflow-visible"
@@ -434,10 +434,10 @@ function FavoriteDiveSite() {
   return (
     <section
       id="favorite-dive-site"
-      className="relative h-[764px] overflow-hidden rounded-b-3xl bg-black-700 desktop:h-[880px] desktop:rounded-b-[40px]"
+      className="relative z-[2] h-[764px] overflow-hidden rounded-b-3xl bg-black-700 desktop:-mt-10 desktop:h-[880px] desktop:rounded-b-[40px]"
     >
       <h2
-        className="marquee-word top-[322px] text-black-500"
+        className="marquee-word top-[322px] text-black-500 desktop:top-[320px]"
         aria-label="Favorite Dive Site"
       >
         <span className="marquee-track" aria-hidden="true">
@@ -461,9 +461,9 @@ function WitnessStory() {
   return (
     <section
       id="witness-story"
-      className="relative flex h-[536px] tablet:h-[760px] items-end justify-center overflow-hidden bg-ocean-light"
+      className="relative z-[1] flex h-[536px] items-end justify-center overflow-hidden bg-ocean-light tablet:h-[760px] desktop:-mt-10 desktop:h-[800px] desktop:rounded-b-[40px]"
     >
-      <h2 className="section-word top-1/2 -translate-y-1/2 text-white">
+      <h2 className="section-word top-1/2 -translate-y-1/2 text-white desktop:top-[320px]">
         Witness Story Witness Story
       </h2>
       <article className="relative z-[1] mx-auto flex h-[496px] w-[311px] flex-col rounded-t-[40px] bg-black-700 pt-10 text-center text-white tablet:h-[680px] tablet:w-[512px] desktop:w-[560px]">
@@ -504,10 +504,10 @@ function WitnessStory() {
           </p>
         </div>
         <div className="absolute top-[124px] tablet:top-[144px] left-1/2 -translate-x-1/2">
-          <time className="text-xl font-bold tablet:text-[1.75rem]">
+          <time className="text-xl font-bold tablet:text-[1.75rem] tablet:leading-[1.6] tablet:tracking-[0.56px]">
             2018/05/14
           </time>
-          <h3 className="mx-auto mt-6 flex flex-col items-center gap-[11px] text-lg font-medium tablet:mt-10 tablet:text-[1.75rem] tablet:font-bold">
+          <h3 className="mx-auto mt-6 flex flex-col items-center gap-[11px] text-lg font-medium tablet:mt-10 tablet:text-[1.75rem] tablet:font-bold tablet:leading-[1.6] tablet:tracking-[0.56px]">
             <span className="bg-white px-3 py-1 text-black-700 tablet:px-5 tablet:py-2">
               最新目擊!!!
             </span>
@@ -529,7 +529,7 @@ function WitnessStory() {
 
 function Footer() {
   return (
-    <footer className="grid content-start gap-x-10 gap-y-10 desktop:gap-y-0 bg-ocean px-6 py-20 tablet:px-12 desktop:grid-cols-[1fr_auto_auto] desktop:px-20 desktop:pb-[137px]">
+    <footer className="grid content-start gap-x-10 gap-y-10 bg-ocean px-6 py-20 tablet:px-12 desktop:-mt-10 desktop:h-[420px] desktop:grid-cols-[1fr_auto_auto] desktop:gap-y-0 desktop:px-20 desktop:pb-[137px]">
       <div className="desktop:contents">
         <p className="text-[2rem] font-black leading-[1.4] tracking-[0.64px] desktop:col-span-3 desktop:text-[2.5rem] desktop:tracking-[0.8px]">
           Turtle Spot Taiwan

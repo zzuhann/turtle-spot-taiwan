@@ -183,6 +183,12 @@
     font-size: 12.5rem;
   }
 
+  #witness-story .section-word {
+    left: -54px;
+    transform: none;
+    translate: none;
+  }
+
   .carousel-button {
     width: 4rem;
     height: 4rem;
