@@ -54,9 +54,8 @@ describe('Phase 3 navigation', () => {
     )
 
     await user.click(menuButton)
-    const link = screen.getByRole('link', { name: '目擊回報' })
-    expect(link).toHaveAttribute('href', '#witness-story')
-    await user.click(link)
+    const navButton = screen.getByRole('button', { name: '目擊回報' })
+    await user.click(navButton)
     expect(menuButton).toHaveAttribute('aria-expanded', 'false')
   })
 })
