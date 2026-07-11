@@ -76,6 +76,23 @@ describe('Phase 3 navigation', () => {
   })
 })
 
+describe('Phase 3 marquees', () => {
+  it('duplicates hidden visual text while exposing each heading once', () => {
+    render(<App />)
+
+    for (const name of ['Information', 'Favorite Dive Site']) {
+      const heading = screen.getByRole('heading', { name })
+      const track = heading.querySelector('.marquee-track')
+
+      expect(track).toHaveAttribute('aria-hidden', 'true')
+      expect(track?.children).toHaveLength(2)
+      expect(track?.children[0].textContent).toBe(
+        track?.children[1].textContent,
+      )
+    }
+  })
+})
+
 describe('Phase 3 turtle image carousel', () => {
   it('keeps arrows, dots and the current image in sync', async () => {
     const user = userEvent.setup()

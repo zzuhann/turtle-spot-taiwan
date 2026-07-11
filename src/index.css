@@ -51,6 +51,28 @@
     white-space: nowrap;
   }
 
+  .marquee-word {
+    position: absolute;
+    inset-inline: 0;
+    overflow: hidden;
+    font-size: 5rem;
+    font-weight: 900;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 20s linear infinite;
+  }
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
   .carousel-button {
     place-items: center;
     width: 3rem;
@@ -134,6 +156,10 @@
     font-size: 7.5rem;
   }
 
+  .marquee-word {
+    font-size: 7.5rem;
+  }
+
   /* Figma spec has the witness-story arrows at a fixed 80px, distinct from
      the carousel arrows which stay 48/64px — scoped so it doesn't leak. */
   #witness-story .carousel-button {
@@ -150,6 +176,10 @@
 
 @media (min-width: 64rem) {
   .section-word {
+    font-size: 12.5rem;
+  }
+
+  .marquee-word {
     font-size: 12.5rem;
   }
 

@@ -214,8 +214,14 @@ function Information() {
       id="information"
       className="relative overflow-hidden bg-ocean-light pb-0 pt-[120px] desktop:pt-36"
     >
-      <h1 className="section-word top-[192px] text-white tablet:top-[208px] desktop:top-[160px]">
-        Information Information
+      <h1
+        className="marquee-word top-[192px] text-white tablet:top-[208px] desktop:top-[160px]"
+        aria-label="Information"
+      >
+        <span className="marquee-track" aria-hidden="true">
+          <span>Information Information&nbsp;</span>
+          <span>Information Information&nbsp;</span>
+        </span>
       </h1>
       <div className="relative mx-auto mb-10 size-60 overflow-hidden rounded-full border-6 border-white tablet:mb-20 tablet:size-80 desktop:size-[400px]">
         <TurtlePicture
@@ -430,8 +436,14 @@ function FavoriteDiveSite() {
       id="favorite-dive-site"
       className="relative h-[764px] overflow-hidden rounded-b-3xl bg-black-700 desktop:h-[880px] desktop:rounded-b-[40px]"
     >
-      <h2 className="section-word top-[322px] text-black-500">
-        Favorite Dive Site Favorite Dive Site
+      <h2
+        className="marquee-word top-[322px] text-black-500"
+        aria-label="Favorite Dive Site"
+      >
+        <span className="marquee-track" aria-hidden="true">
+          <span>Favorite Dive Site Favorite Dive Site&nbsp;</span>
+          <span>Favorite Dive Site Favorite Dive Site&nbsp;</span>
+        </span>
       </h2>
       <div className="relative mx-auto h-full w-[375px] tablet:w-[768px] desktop:w-full desktop:max-w-[1440px]">
         <div className="absolute left-8 top-20 tablet:left-10 desktop:left-[7.014%]">
