@@ -37,7 +37,10 @@ export async function fetchActivities(): Promise<Activity[]> {
   const result: unknown = await response.json()
   const graphqlError = graphqlErrorSchema.safeParse(result)
 
-  if (graphqlError.success) throw new Error(graphqlError.data.errors[0].message)
+  if (graphqlError.success)
+    throw new Error(
+      graphqlError.data.errors.map((e) => e.message).join('; '),
+    )
 
   const parsed = activitiesResponseSchema.safeParse(result)
   if (!parsed.success) throw new Error('Invalid activities response')

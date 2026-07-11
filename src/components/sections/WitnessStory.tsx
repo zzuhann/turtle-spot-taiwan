@@ -2,13 +2,16 @@ import { useEffect, useRef, useState } from 'react'
 import type { PointerEvent } from 'react'
 import { useActivities } from '../../hooks/useActivities'
 
+const AUTO_ADVANCE_MS = 6000
+
 const WitnessStory = () => {
-  const { data, isLoading, isError, error } = useActivities()
+  const { data, isLoading, isLoadingError, error } = useActivities()
   const activities = data ?? []
   const [index, setIndex] = useState(0)
   const activity = activities[index]
-  const isEmpty = !isLoading && !isError && activities.length === 0
-  const pointerStartX = useRef<number | null>(null)
+  const isEmpty = !isLoading && !isLoadingError && activities.length === 0
+  const pointerStart = useRef<{ x: number; y: number } | null>(null)
+  const suppressClick = useRef(false)
 
   const goTo = (nextIndex: number) => {
     if (activities.length === 0) return
@@ -20,23 +23,47 @@ const WitnessStory = () => {
   const move = (direction: 'previous' | 'next') =>
     goTo(index + (direction === 'previous' ? -1 : 1))
 
+  const handleZoneClick = (direction: 'previous' | 'next') => {
+    if (suppressClick.current) {
+      suppressClick.current = false
+      return
+    }
+    move(direction)
+  }
+
   const handlePointerDown = (event: PointerEvent<HTMLElement>) => {
-    pointerStartX.current = event.clientX
+    pointerStart.current = { x: event.clientX, y: event.clientY }
   }
 
   const handlePointerUp = (event: PointerEvent<HTMLElement>) => {
-    if (pointerStartX.current === null) return
-    const delta = event.clientX - pointerStartX.current
-    pointerStartX.current = null
-    if (delta > 40) move('previous')
-    else if (delta < -40) move('next')
+    if (pointerStart.current === null) return
+    const dx = event.clientX - pointerStart.current.x
+    const dy = event.clientY - pointerStart.current.y
+    pointerStart.current = null
+    if (Math.abs(dx) <= Math.abs(dy)) return
+    if (dx > 40) {
+      move('previous')
+      suppressClick.current = true
+    } else if (dx < -40) {
+      move('next')
+      suppressClick.current = true
+    }
   }
+
+  useEffect(() => {
+    setIndex((current) =>
+      activities.length === 0
+        ? 0
+        : ((current % activities.length) + activities.length) %
+          activities.length,
+    )
+  }, [activities.length])
 
   useEffect(() => {
     if (activities.length === 0) return
     const timer = setTimeout(() => {
       setIndex((current) => (current + 1) % activities.length)
-    }, 6000)
+    }, AUTO_ADVANCE_MS)
     return () => clearTimeout(timer)
   }, [index, activities.length])
 
@@ -62,12 +89,12 @@ const WitnessStory = () => {
         <div
           className="absolute inset-y-0 left-0 z-0 w-1/2"
           aria-hidden="true"
-          onClick={() => move('previous')}
+          onClick={() => handleZoneClick('previous')}
         />
         <div
           className="absolute inset-y-0 right-0 z-0 w-1/2"
           aria-hidden="true"
-          onClick={() => move('next')}
+          onClick={() => handleZoneClick('next')}
         />
         <button
           className="carousel-button absolute right-full top-1/2 z-10 mr-4 hidden -translate-y-1/2 tablet:mr-2 tablet:grid desktop:mr-10"
@@ -117,6 +144,11 @@ const WitnessStory = () => {
                           ? 'story-progress block h-full w-full origin-left rounded bg-ocean-light'
                           : 'block h-full w-0 rounded bg-ocean-light'
                     }
+                    style={
+                      dotIndex === index
+                        ? { animationDuration: `${AUTO_ADVANCE_MS}ms` }
+                        : undefined
+                    }
                   />
                 </span>
               ))}
@@ -135,7 +167,7 @@ const WitnessStory = () => {
             目擊動態載入中...
           </p>
         )}
-        {isError && (
+        {isLoadingError && (
           <p
             role="alert"
             className="absolute top-[124px] tablet:top-[144px] left-1/2 w-[263px] -translate-x-1/2 px-6 text-base font-medium text-white"

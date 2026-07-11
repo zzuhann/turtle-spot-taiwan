@@ -7,4 +7,4 @@ export const turtleDetails = [
   ['左臉鱗片', '眼下三片'],
   ['命名者', 'Chun-Ting Jeffery Liu'],
   ['回報者', '陳坤田'],
-]
+] as const
