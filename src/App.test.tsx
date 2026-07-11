@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import App from './App'
 import { queryClient } from './lib/queryClient'
+import { swipeHorizontally } from './test/pointer'
 
 function mockActivitiesResponse(activities: unknown[]) {
   vi.stubGlobal(
@@ -244,5 +245,107 @@ describe('Phase 4 witness story query states', () => {
     render(<App />)
 
     expect(await screen.findByText('目前沒有目擊動態')).toBeInTheDocument()
+  })
+})
+
+describe('Phase 4 witness story pagination', () => {
+  const activities = [
+    {
+      title: '花瓶岩目擊',
+      description: '第一則敘述',
+      post_link: 'https://example.com/a',
+      date: '2026-01-01',
+    },
+    {
+      title: '美人洞目擊',
+      description: '第二則敘述',
+      post_link: null,
+      date: '2026-02-01',
+    },
+    {
+      title: '雅埠角目擊',
+      description: null,
+      post_link: 'https://example.com/c',
+      date: '2026-03-01',
+    },
+  ]
+
+  it('moves forward with the next button and loops after the last page', async () => {
+    mockActivitiesResponse(activities)
+    const user = userEvent.setup()
+    render(<App />)
+    await screen.findByText(activities[0].title)
+
+    const next = screen.getByRole('button', { name: '下一則目擊動態' })
+    await user.click(next)
+    expect(screen.getByText(activities[1].title)).toBeInTheDocument()
+
+    await user.click(next)
+    expect(screen.getByText(activities[2].title)).toBeInTheDocument()
+
+    await user.click(next)
+    expect(screen.getByText(activities[0].title)).toBeInTheDocument()
+  })
+
+  it('moves backward with the previous button and loops before the first page', async () => {
+    mockActivitiesResponse(activities)
+    const user = userEvent.setup()
+    render(<App />)
+    await screen.findByText(activities[0].title)
+
+    const previous = screen.getByRole('button', { name: '上一則目擊動態' })
+    await user.click(previous)
+    expect(screen.getByText(activities[2].title)).toBeInTheDocument()
+  })
+
+  it('switches pages on a horizontal swipe', async () => {
+    mockActivitiesResponse(activities)
+    const user = userEvent.setup()
+    const { container } = render(<App />)
+    await screen.findByText(activities[0].title)
+
+    const article = container.querySelector('#witness-story article')!
+
+    await swipeHorizontally(user, article, -80)
+    expect(screen.getByText(activities[1].title)).toBeInTheDocument()
+
+    await swipeHorizontally(user, article, 80)
+    expect(screen.getByText(activities[0].title)).toBeInTheDocument()
+  })
+
+  it('advances or rewinds when tapping the right or left half of the card', async () => {
+    mockActivitiesResponse(activities)
+    const user = userEvent.setup()
+    const { container } = render(<App />)
+    await screen.findByText(activities[0].title)
+
+    const article = container.querySelector('#witness-story article')!
+    const rightZone = article.querySelector('.right-0')!
+    const leftZone = article.querySelector('.left-0')!
+
+    await user.click(rightZone)
+    expect(screen.getByText(activities[1].title)).toBeInTheDocument()
+
+    await user.click(leftZone)
+    expect(screen.getByText(activities[0].title)).toBeInTheDocument()
+  })
+
+  it('keeps the button, gesture and autoplay index in sync and restarts the six-second timer after interaction', async () => {
+    vi.useFakeTimers()
+    mockActivitiesResponse(activities)
+    render(<App />)
+    await act(() => vi.advanceTimersByTimeAsync(0))
+    expect(screen.getByText(activities[0].title)).toBeInTheDocument()
+
+    await act(() => vi.advanceTimersByTimeAsync(6000))
+    expect(screen.getByText(activities[1].title)).toBeInTheDocument()
+
+    act(() => screen.getByRole('button', { name: '下一則目擊動態' }).click())
+    expect(screen.getByText(activities[2].title)).toBeInTheDocument()
+
+    await act(() => vi.advanceTimersByTimeAsync(5999))
+    expect(screen.getByText(activities[2].title)).toBeInTheDocument()
+    await act(() => vi.advanceTimersByTimeAsync(1))
+    expect(screen.getByText(activities[0].title)).toBeInTheDocument()
   })
 })
