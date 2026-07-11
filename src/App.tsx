@@ -384,7 +384,7 @@ function Carousel() {
         >
           {carouselSlides.map((_, index) => (
             <button
-              className="grid place-items-center"
+              className="grid place-items-center p-2 -m-2"
               type="button"
               aria-label={`顯示第 ${index + 1} 張照片`}
               aria-current={index === current ? 'true' : undefined}
