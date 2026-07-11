@@ -236,11 +236,11 @@ function Information() {
         />
       </div>
 
-      <div className="relative mx-auto h-[1314px] w-full rounded-t-[20px] tablet:h-[753px] tablet:max-w-[688px] desktop:h-[800px] desktop:max-w-[922px] desktop:rounded-t-[0]">
+      <div className="relative mx-auto w-full rounded-t-[20px] tablet:h-[753px] tablet:max-w-[688px] desktop:h-[800px] desktop:max-w-[922px] desktop:rounded-t-[0]">
         <h2 className="flex h-[57px] w-full rounded-t-[20px] bg-black-100 px-6 pb-3 pt-4 text-lg font-bold tracking-[0.36px] desktop:h-[63px] desktop:w-[318px] desktop:px-10 desktop:text-[1.375rem] desktop:tracking-[0.44px]">
           淡定哥&nbsp;#TW01H0064
         </h2>
-        <div className="turtle-details flex h-[1257px] flex-col gap-y-6 bg-fff px-6 pb-10 pt-6 tablet:grid tablet:h-[696px] tablet:grid-cols-2 tablet:gap-x-4 tablet:px-6 desktop:h-[737px] desktop:gap-x-6 desktop:px-10 desktop:pt-8">
+        <div className="turtle-details flex flex-col gap-y-6 bg-fff px-6 pb-10 pt-6 tablet:grid tablet:h-[696px] tablet:grid-cols-2 tablet:gap-x-4 tablet:px-6 desktop:h-[737px] desktop:gap-x-6 desktop:px-10 desktop:pt-8">
           {turtleDetails.map(([label, value]) => (
             <p
               className="border-b border-ocean-light pb-2 text-base leading-7 tablet:text-lg tablet:font-medium desktop:first:text-base desktop:first:font-bold"
