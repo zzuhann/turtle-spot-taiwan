@@ -233,11 +233,11 @@ function Information() {
         />
       </div>
 
-      <div className="relative mx-auto w-full rounded-t-[20px] tablet:max-w-[688px] desktop:h-[800px] desktop:max-w-[922px] desktop:rounded-t-[0]">
-        <h2 className="flex w-full rounded-t-[20px] bg-black-100 px-6 pb-3 pt-4 text-lg font-bold tracking-[0.36px] desktop:h-[63px] desktop:w-[318px] desktop:px-10 desktop:text-[1.375rem] desktop:tracking-[0.44px]">
+      <div className="relative mx-auto w-full rounded-t-[20px] tablet:h-[753px] tablet:max-w-[688px] desktop:h-[800px] desktop:max-w-[922px] desktop:rounded-t-[0]">
+        <h2 className="flex w-full rounded-t-[20px] bg-black-100 px-6 pb-3 pt-4 text-lg font-bold tracking-[0.36px] tablet:h-[57px] desktop:h-[63px] desktop:w-[318px] desktop:px-10 desktop:text-[1.375rem] desktop:tracking-[0.44px]">
           淡定哥&nbsp;#TW01H0064
         </h2>
-        <div className="flex flex-col gap-y-6 bg-fff px-6 pb-10 pt-6 tablet:grid tablet:grid-cols-2 tablet:gap-x-10 tablet:px-10 desktop:h-[737px] desktop:gap-x-6 desktop:pt-8">
+        <div className="flex flex-col gap-y-6 bg-fff px-6 pb-10 pt-6 tablet:grid tablet:h-[696px] tablet:grid-cols-2 tablet:gap-x-4 tablet:px-6 desktop:h-[737px] desktop:gap-x-6 desktop:px-10 desktop:pt-8">
           {turtleDetails.map(([label, value]) => (
             <p
               className="border-b border-ocean-light pb-2 text-base leading-7 tablet:text-lg tablet:font-medium desktop:first:text-base desktop:first:font-bold"
@@ -250,7 +250,7 @@ function Information() {
             外型特徵：背甲中間受傷，2017/03/24記錄到時已經有受傷了，目前看起來還沒好。
           </p>
           <figure className="tablet:border-b tablet:border-ocean-light tablet:pb-4">
-            <figcaption className="mb-2 text-base tablet:font-bold desktop:mb-4 desktop:leading-[1.6]">
+            <figcaption className="mb-2 text-base tablet:mb-4 tablet:font-bold desktop:leading-[1.6]">
               左臉：
             </figcaption>
             <TurtlePicture
@@ -258,11 +258,11 @@ function Information() {
               alt="淡定哥左臉辨識照"
               width={500}
               height={282}
-              className="aspect-[327/240] w-full rounded object-cover tablet:aspect-[500/282] desktop:h-[262px] desktop:aspect-auto"
+              className="aspect-[327/240] w-full rounded object-cover tablet:h-[200px] tablet:aspect-auto desktop:h-[262px]"
             />
           </figure>
           <figure className="tablet:border-b tablet:border-ocean-light tablet:pb-4">
-            <figcaption className="mb-2 text-base tablet:font-bold desktop:mb-4 desktop:leading-[1.6]">
+            <figcaption className="mb-2 text-base tablet:mb-4 tablet:font-bold desktop:leading-[1.6]">
               右臉：
             </figcaption>
             <TurtlePicture
@@ -270,7 +270,7 @@ function Information() {
               alt="淡定哥右臉辨識照"
               width={500}
               height={334}
-              className="aspect-[327/240] w-full rounded object-cover tablet:aspect-[500/282] desktop:h-[262px] desktop:aspect-auto"
+              className="aspect-[327/240] w-full rounded object-cover tablet:h-[200px] tablet:aspect-auto desktop:h-[262px]"
             />
           </figure>
         </div>
@@ -437,7 +437,7 @@ function FavoriteDiveSite() {
       className="relative z-[2] h-[764px] overflow-hidden rounded-b-3xl bg-black-700 desktop:-mt-10 desktop:h-[880px] desktop:rounded-b-[40px]"
     >
       <h2
-        className="marquee-word top-[322px] text-black-500 desktop:top-[320px]"
+        className="marquee-word top-[322px] text-black-500 tablet:top-[310px] desktop:top-[320px]"
         aria-label="Favorite Dive Site"
       >
         <span className="marquee-track" aria-hidden="true">
@@ -468,7 +468,7 @@ function WitnessStory() {
       </h2>
       <article className="relative z-[1] mx-auto flex h-[496px] w-[311px] flex-col rounded-t-[40px] bg-black-700 pt-10 text-center text-white tablet:h-[680px] tablet:w-[512px] desktop:w-[560px]">
         <button
-          className="carousel-button absolute right-full top-1/2 z-10 mr-4 desktop:mr-10 hidden -translate-y-1/2 tablet:grid"
+          className="carousel-button absolute right-full top-1/2 z-10 mr-4 hidden -translate-y-1/2 tablet:mr-2 tablet:grid desktop:mr-10"
           type="button"
           aria-label="上一則目擊動態"
         >
@@ -480,7 +480,7 @@ function WitnessStory() {
           />
         </button>
         <button
-          className="carousel-button absolute left-full top-1/2 z-10 ml-4 desktop:ml-10 hidden -translate-y-1/2 tablet:grid"
+          className="carousel-button absolute left-full top-1/2 z-10 ml-4 hidden -translate-y-1/2 tablet:ml-2 tablet:grid desktop:ml-10"
           type="button"
           aria-label="下一則目擊動態"
         >

@@ -160,6 +160,10 @@
     font-size: 7.5rem;
   }
 
+  #witness-story .section-word {
+    left: 204px;
+  }
+
   /* Figma spec has the witness-story arrows at a fixed 80px, distinct from
      the carousel arrows which stay 48/64px — scoped so it doesn't leak. */
   #witness-story .carousel-button {
