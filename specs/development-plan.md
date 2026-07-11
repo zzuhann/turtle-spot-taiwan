@@ -30,7 +30,7 @@ TypeScript 7 已於 2026-07-08 發布，但目前僅發布兩天，且官方說�
 5. Witness Story
 6. Footer
 
-Header 選單只連結頁內錨點，不連至外部頁面，並需呈現 hover、active、focus 與展開狀態。
+Header 選單項目不連結頁內錨點或外部頁面，只需呈現 hover、focus 與展開狀態。
 
 ## 響應式規格
 
@@ -206,10 +206,9 @@ API 回傳由 Zod 在 runtime 逐筆驗證，避免只依賴 TypeScript compile-
 ### Header 與響應式
 
 1. 行動版選單按鈕正確更新展開狀態。
-2. 點選錨點或按下 `Escape` 後選單關閉。
-3. 頁內連結會前往對應 section。
-4. 375px、768px、1440px 皆無非預期水平溢出。
-5. 所有互動控制的觸控範圍至少 44×44px。
+2. 點選選單項目或按下 `Escape` 後選單關閉。
+3. 375px、768px、1440px 皆無非預期水平溢出。
+4. 所有互動控制的觸控範圍至少 44×44px。
 
 ### Zod API 驗證
 

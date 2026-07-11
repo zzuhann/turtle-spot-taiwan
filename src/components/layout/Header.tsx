@@ -80,10 +80,10 @@ const Header = () => {
         className={`absolute inset-x-0 top-full -z-10 flex h-[470px] flex-col items-end gap-10 rounded-b-3xl bg-black-700 p-10 text-right font-['Noto_Sans_TC'] text-white transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none desktop:h-[496px] desktop:items-start desktop:gap-20 desktop:rounded-b-[40px] desktop:px-[clamp(40px,calc(38.702vw_-_356.308px),201px)] desktop:pt-[120px] desktop:text-left ${isOpen ? 'translate-y-0 opacity-100' : '-translate-y-4 opacity-0'}`}
       >
         <div className="flex w-full flex-col text-base font-medium leading-[1.8] desktop:flex-row desktop:gap-[clamp(24px,calc(13.462vw_-_113.846px),80px)] desktop:leading-[1.6]">
-          {navItems.map(({ label, english, href, active }) => (
-            <a
-              className={`min-h-11 uppercase ${active ? 'text-ocean-light' : 'text-white'}`}
-              href={href}
+          {navItems.map(({ label, english }) => (
+            <button
+              className="min-h-11 text-right uppercase text-white hover:text-ocean-light desktop:text-left"
+              type="button"
               aria-label={label}
               key={label}
               onClick={() => setIsOpen(false)}
@@ -94,7 +94,7 @@ const Header = () => {
               <strong className="hidden whitespace-nowrap text-[2rem] font-black leading-[1.4] normal-case desktop:block">
                 {english}
               </strong>
-            </a>
+            </button>
           ))}
         </div>
         <div className="flex w-full flex-col items-end gap-10 desktop:flex-row desktop:items-start desktop:gap-20">
