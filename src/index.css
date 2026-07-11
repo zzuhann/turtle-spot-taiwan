@@ -71,10 +71,6 @@
     text-transform: uppercase;
   }
 
-  #witness-story .section-word {
-    left: 137.5px;
-  }
-
   @keyframes marquee {
     to {
       transform: translateX(-50%);
@@ -168,10 +164,6 @@
     font-size: 7.5rem;
   }
 
-  #witness-story .section-word {
-    left: 204px;
-  }
-
   .turtle-details > p:nth-child(7) {
     text-transform: none;
   }
@@ -197,12 +189,6 @@
 
   .marquee-word {
     font-size: 12.5rem;
-  }
-
-  #witness-story .section-word {
-    left: -54px;
-    transform: none;
-    translate: none;
   }
 
   .carousel-button {

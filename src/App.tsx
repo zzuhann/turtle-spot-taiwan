@@ -466,8 +466,14 @@ function WitnessStory() {
       id="witness-story"
       className="relative z-[1] -mt-6 flex h-[560px] items-end justify-center overflow-hidden bg-ocean-light tablet:mt-0 tablet:h-[760px] desktop:-mt-10 desktop:h-[800px] desktop:rounded-b-[40px]"
     >
-      <h2 className="section-word top-[224px] text-white tablet:top-[308px] desktop:top-[320px]">
-        Witness Story Witness Story
+      <h2
+        className="marquee-word top-[224px] text-white tablet:top-[308px] desktop:top-[320px]"
+        aria-label="Witness Story"
+      >
+        <span className="marquee-track" aria-hidden="true">
+          <span>Witness Story Witness Story&nbsp;</span>
+          <span>Witness Story Witness Story&nbsp;</span>
+        </span>
       </h2>
       <article className="relative z-[1] mx-auto flex h-[496px] w-[311px] flex-col rounded-t-[40px] bg-black-700 pt-10 text-center text-white tablet:h-[680px] tablet:w-[512px] desktop:w-[560px]">
         <button

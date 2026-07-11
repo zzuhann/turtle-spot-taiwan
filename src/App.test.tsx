@@ -80,7 +80,7 @@ describe('Phase 3 marquees', () => {
   it('duplicates hidden visual text while exposing each heading once', () => {
     render(<App />)
 
-    for (const name of ['Information', 'Favorite Dive Site']) {
+    for (const name of ['Information', 'Favorite Dive Site', 'Witness Story']) {
       const heading = screen.getByRole('heading', { name })
       const track = heading.querySelector('.marquee-track')
 
