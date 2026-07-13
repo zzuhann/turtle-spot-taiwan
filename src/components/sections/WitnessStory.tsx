@@ -6,7 +6,9 @@ const AUTO_ADVANCE_MS = 6000
 
 const WitnessStory = () => {
   const { data, isLoading, isLoadingError, error } = useActivities()
-  const activities = data ?? []
+  const activities = [...(data ?? [])].sort((a, b) =>
+    a.date.localeCompare(b.date),
+  )
   const [index, setIndex] = useState(0)
   const activity = activities[index]
   const isEmpty = !isLoading && !isLoadingError && activities.length === 0
